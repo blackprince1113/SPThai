@@ -78,7 +78,7 @@ class ManageScreen extends StatelessWidget {
                   ),
                   ThaiSettingsTile(
                     icon: Icons.volume_up_rounded,
-                    title: "Import Audio List",
+                    title: "Export Audio List",
                     color: Colors.teal,
                     onTap: () {
                       Navigator.push(
