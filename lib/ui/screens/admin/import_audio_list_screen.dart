@@ -292,7 +292,7 @@ class _ImportAudioListScreenState extends State<ImportAudioListScreen> {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: const ThaiAppBar(
-        title: "Export Audio List",
+        title: "Export Audio Lists",
         centerTitle: true,
       ),
       body: SingleChildScrollView(

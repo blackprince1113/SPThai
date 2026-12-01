@@ -455,7 +455,7 @@ class _ImportOnlineImageScreenState extends State<ImportOnlineImageScreen> {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: ThaiAppBar(
-        title: "Import Online Image",
+        title: "Import Online Images",
         centerTitle: true,
         actions: [
           IconButton(
@@ -810,7 +810,7 @@ class _ImportOnlineImageScreenState extends State<ImportOnlineImageScreen> {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: _targetItems.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 8),
+                    separatorBuilder: (_, _) => const SizedBox(height: 8),
                     itemBuilder: (context, idx) {
                       final item = _targetItems[idx];
                       final inputUrl = _linkController.text.trim();

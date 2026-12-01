@@ -332,6 +332,11 @@ class DataService extends ChangeNotifier {
     notifyListeners();
   }
 
+  void invalidatePlansCache() {
+    _invalidatePlansCache();
+    notifyListeners();
+  }
+
   void _invalidatePlansCache() {
     _plansRevision++;
     _cachedPlans = null;
