@@ -61,15 +61,16 @@ class SettingsScreen extends StatelessWidget {
                     const SizedBox(height: 32),
                   ],
 
-                  _buildSectionTitle(context, "General"),
-                  ThaiSettingsGroup(children: [
-                    ThaiSettingsTile(
-                      icon: Icons.person_outline_rounded,
-                      title: "Edit Profile",
-                      color: Colors.blue,
-                      onTap: isGuest
-                          ? null
-                          : () {
+                  if (!isGuest) ...[
+                    _buildSectionTitle(context, "General"),
+                    ThaiSettingsGroup(children: [
+                      Consumer<ThemeService>(
+                        builder: (context, theme, _) {
+                          return ThaiSettingsTile(
+                            icon: Icons.person_outline_rounded,
+                            title: "Edit Profile",
+                            color: theme.primaryColor,
+                            onTap: () {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
@@ -77,9 +78,12 @@ class SettingsScreen extends StatelessWidget {
                                 ),
                               );
                             },
-                    ),
-                  ]),
-                  const SizedBox(height: 32),
+                          );
+                        },
+                      ),
+                    ]),
+                    const SizedBox(height: 32),
+                  ],
                   _buildSectionTitle(context, "Appearance"),
                   ThaiSettingsGroup(children: [
                     Consumer<ThemeService>(
@@ -87,7 +91,7 @@ class SettingsScreen extends StatelessWidget {
                         return ThaiSettingsTile(
                           icon: Icons.dark_mode_outlined,
                           title: "Dark Mode",
-                          color: Colors.indigo,
+                          color: theme.primaryColor,
                           isSwitch: true,
                           switchValue: theme.isDarkMode,
                           onSwitchChanged: (val) => theme.toggleTheme(val),
@@ -136,6 +140,122 @@ class SettingsScreen extends StatelessWidget {
                                     _buildColorOption(context, theme, Colors.indigo),
                                   ],
                                 ),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                    ),
+                    Consumer<ThemeService>(
+                      builder: (context, theme, _) {
+                        final scalePercent = (theme.uiScale * 100).round();
+                        final accentColor = theme.primaryColor;
+                        return Padding(
+                          padding: const EdgeInsets.only(
+                            left: 16,
+                            right: 16,
+                            top: 16,
+                            bottom: 12,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.all(8),
+                                    decoration: BoxDecoration(
+                                      color: accentColor.withValues(alpha: 0.1),
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: Icon(
+                                      Icons.format_size_rounded,
+                                      color: accentColor,
+                                      size: 22,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 16),
+                                  const Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          "UI & Text Size",
+                                          style: TextStyle(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                        Text(
+                                          "ปรับขนาดให้พอดีกับหน้าจอ",
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            color: Colors.grey,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 10,
+                                      vertical: 4,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: accentColor.withValues(alpha: 0.15),
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: Text(
+                                      "$scalePercent%",
+                                      style: TextStyle(
+                                        color: accentColor,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 13,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  const SizedBox(
+                                    width: 38,
+                                    child: Center(
+                                      child: Icon(
+                                        Icons.text_fields_rounded,
+                                        size: 16,
+                                        color: Colors.grey,
+                                      ),
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Slider(
+                                      value: theme.uiScale.clamp(0.80, 1.50),
+                                      min: 0.80,
+                                      max: 1.50,
+                                      divisions: 14,
+                                      label: "$scalePercent%",
+                                      activeColor: accentColor,
+                                      onChanged: (val) {
+                                        theme.setUiScale(
+                                          double.parse(val.toStringAsFixed(2)),
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                  const SizedBox(
+                                    width: 38,
+                                    child: Center(
+                                      child: Icon(
+                                        Icons.text_fields_rounded,
+                                        size: 24,
+                                        color: Colors.grey,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ],
                           ),

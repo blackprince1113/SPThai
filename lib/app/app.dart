@@ -19,6 +19,15 @@ class SuperThaiApp extends StatelessWidget {
           theme: AppTheme.getLightTheme(theme.primaryColor),
           darkTheme: AppTheme.getDarkTheme(theme.primaryColor),
           themeMode: theme.themeMode,
+          builder: (context, child) {
+            final mediaQuery = MediaQuery.of(context);
+            return MediaQuery(
+              data: mediaQuery.copyWith(
+                textScaler: TextScaler.linear(theme.uiScale),
+              ),
+              child: child!,
+            );
+          },
           home: StreamBuilder<User?>(
             stream: context.read<AuthService>().userChanges,
             builder: (context, snapshot) => const MainContainer(),

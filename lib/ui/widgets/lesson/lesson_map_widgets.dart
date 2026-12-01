@@ -163,6 +163,16 @@ class MapNode extends StatelessWidget {
       border = Border.all(color: theme.colorScheme.primary, width: 4);
     }
 
+    final textScale = MediaQuery.of(context).textScaler.scale(1.0);
+    final double iconYOffset;
+    if (textScale >= 1.48) {
+      final t = (textScale - 1.48) / 0.02;
+      iconYOffset = -1.0 - 2.75 * t;
+    } else {
+      final t = (textScale - 0.80) / 0.68;
+      iconYOffset = 0.45 - 1.45 * t;
+    }
+
     return Align(
       alignment: Alignment(alignment, 0),
       child: GestureDetector(
@@ -192,11 +202,14 @@ class MapNode extends StatelessWidget {
                     ],
                   ),
                   child: Center(
-                    child: LessonIconWidget(
-                      emoji: plan.emoji,
-                      lottieUrl: plan.lottieUrl,
-                      size: 50,
-                      emojiSize: 36,
+                    child: Transform.translate(
+                      offset: Offset(0, iconYOffset),
+                      child: LessonIconWidget(
+                        emoji: plan.emoji,
+                        lottieUrl: plan.lottieUrl,
+                        size: 50,
+                        emojiSize: 36,
+                      ),
                     ),
                   ),
                 ),
@@ -234,15 +247,18 @@ class MapNode extends StatelessWidget {
                   ),
               ],
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 4),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
               decoration: BoxDecoration(
                 color: theme.cardColor.withValues(alpha: 0.8),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
                 plan.title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,

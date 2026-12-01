@@ -784,7 +784,8 @@ class _LessonMapState extends State<_LessonMap> {
                           plansByCategory[categoryNames[categoryIndex]]!.length,
                       itemBuilder: (context, index) {
                         const alignments = [0.0, -0.5, 0.0, 0.5];
-                        const rowHeight = 120.0;
+                        final textScale = MediaQuery.of(context).textScaler.scale(1.0);
+                        final rowHeight = (120.0 * (1.0 + (textScale - 1.0) * 0.45)).clamp(120.0, 165.0);
                         final categoryPlans =
                             plansByCategory[categoryNames[categoryIndex]]!;
                         final plan = categoryPlans[index];
@@ -808,7 +809,7 @@ class _LessonMapState extends State<_LessonMap> {
                                         xFor(previousAlign),
                                         -12,
                                         xFor(align),
-                                        108,
+                                        rowHeight - 12,
                                       );
                                 return Stack(
                                   clipBehavior: Clip.none,
@@ -842,8 +843,9 @@ class _LessonMapState extends State<_LessonMap> {
                                             child: Text(
                                               _thaiConsonants[consonantIndex %
                                                   _thaiConsonants.length],
+                                              textScaler: TextScaler.noScaling,
                                               style: TextStyle(
-                                                fontSize: 110,
+                                                fontSize: 90,
                                                 fontWeight: FontWeight.bold,
                                                 color: theme
                                                     .textTheme
