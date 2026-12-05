@@ -1,7 +1,7 @@
 name: superthai
 description: "SuperThai - Master Thai with ease."
 publish_to: 'none'
-version: 1.4.0+15
+version: 1.4.1+16
 
 environment:
   sdk: ^3.12.2
