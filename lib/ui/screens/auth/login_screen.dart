@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:superthai/core/services/auth_service.dart';
-import 'package:superthai/ui/theme/app_theme.dart';
-import 'package:superthai/ui/widgets/shared_widgets.dart';
 import 'package:superthai/core/utils/error_handler.dart';
+import 'package:superthai/ui/screens/navigation/main_container.dart';
+import 'package:superthai/ui/theme/app_theme.dart';
+import 'package:superthai/ui/widgets/common/google_logo_widget.dart';
+import 'package:superthai/ui/widgets/shared_widgets.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+  final bool initialIsLogin;
+
+  const LoginScreen({super.key, this.initialIsLogin = true});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -14,8 +19,29 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-  bool _isLogin = true;
+  late bool _isLogin;
   bool _isLoading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _isLogin = widget.initialIsLogin;
+  }
+
+  Future<void> _markOnboardingCompleted() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('has_seen_onboarding', true);
+  }
+
+  Future<void> _navigateToMainApp() async {
+    await _markOnboardingCompleted();
+    if (mounted) {
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute(builder: (_) => const MainContainer()),
+        (route) => false,
+      );
+    }
+  }
 
   Future<void> _submit() async {
     if (_emailController.text.isEmpty || _passwordController.text.isEmpty) {
@@ -41,8 +67,27 @@ class _LoginScreenState extends State<LoginScreen> {
           _passwordController.text.trim(),
         );
       }
-      if (mounted && Navigator.canPop(context)) {
-        Navigator.pop(context);
+      await _navigateToMainApp();
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(ErrorHandler.getMessage(e)),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  Future<void> _googleSignIn() async {
+    setState(() => _isLoading = true);
+    try {
+      final cred = await authService.signInWithGoogle();
+      if (cred != null) {
+        await _navigateToMainApp();
       }
     } catch (e) {
       if (mounted) {
@@ -99,6 +144,35 @@ class _LoginScreenState extends State<LoginScreen> {
                 text: _isLogin ? "Login" : "Create Account",
                 isLoading: _isLoading,
                 onPressed: _submit,
+              ),
+              const SizedBox(height: 16),
+              OutlinedButton(
+                onPressed: _isLoading ? null : _googleSignIn,
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(double.infinity, 55),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(15),
+                  ),
+                  side: BorderSide(
+                    color: theme.brightness == Brightness.dark
+                        ? Colors.grey[700]!
+                        : Colors.grey[300]!,
+                  ),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: const [
+                    GoogleLogoWidget(size: 22),
+                    SizedBox(width: 12),
+                    Text(
+                      "Continue with Google",
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(height: 24),
               TextButton(

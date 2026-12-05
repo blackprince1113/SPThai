@@ -9,6 +9,7 @@ import 'package:superthai/ui/widgets/shared_widgets.dart';
 import 'package:superthai/ui/screens/auth/login_screen.dart';
 import 'package:superthai/ui/screens/profile/edit_profile_screen.dart';
 import 'package:superthai/ui/screens/admin/manage_screen.dart';
+import 'package:superthai/ui/screens/welcome/onboarding_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -61,9 +62,9 @@ class SettingsScreen extends StatelessWidget {
                     const SizedBox(height: 32),
                   ],
 
-                  if (!isGuest) ...[
-                    _buildSectionTitle(context, "General"),
-                    ThaiSettingsGroup(children: [
+                  _buildSectionTitle(context, "General"),
+                  ThaiSettingsGroup(children: [
+                    if (!isGuest)
                       Consumer<ThemeService>(
                         builder: (context, theme, _) {
                           return ThaiSettingsTile(
@@ -81,9 +82,25 @@ class SettingsScreen extends StatelessWidget {
                           );
                         },
                       ),
-                    ]),
-                    const SizedBox(height: 32),
-                  ],
+                    Consumer<ThemeService>(
+                      builder: (context, theme, _) {
+                        return ThaiSettingsTile(
+                          icon: Icons.auto_awesome_rounded,
+                          title: "Learning Preferences",
+                          color: theme.primaryColor,
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const OnboardingScreen(),
+                              ),
+                            );
+                          },
+                        );
+                      },
+                    ),
+                  ]),
+                  const SizedBox(height: 32),
                   _buildSectionTitle(context, "Appearance"),
                   ThaiSettingsGroup(children: [
                     Consumer<ThemeService>(

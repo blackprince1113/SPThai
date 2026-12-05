@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:superthai/core/models/models.dart';
 import 'package:superthai/core/services/auth_service.dart';
 import 'package:superthai/core/services/data_service.dart';
@@ -208,10 +209,32 @@ class _LessonSelectionScreenState extends State<LessonSelectionScreen> {
         : categoryMap[activeCategory] ?? const <LessonPlan>[];
   }
 
+  bool _hasSeenMapTutorial = false;
+
   @override
   void initState() {
     super.initState();
+    _loadTutorialStatus();
     _refreshCategories();
+  }
+
+  Future<void> _loadTutorialStatus() async {
+    final prefs = await SharedPreferences.getInstance();
+    final hasSeen = prefs.getBool('has_seen_lesson_map_tutorial') ?? false;
+    if (hasSeen && mounted) {
+      setState(() {
+        _hasSeenMapTutorial = true;
+      });
+    }
+  }
+
+  Future<void> _dismissTutorialForever() async {
+    if (_hasSeenMapTutorial) return;
+    setState(() {
+      _hasSeenMapTutorial = true;
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('has_seen_lesson_map_tutorial', true);
   }
 
   @override
@@ -259,6 +282,9 @@ class _LessonSelectionScreenState extends State<LessonSelectionScreen> {
         final activeCategory = _activeCategory;
 
         if (_lastActiveCategory != activeCategory) {
+          if (_lastActiveCategory != null) {
+            _dismissTutorialForever();
+          }
           _lastActiveCategory = activeCategory;
           _hasScrolled = true;
           WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -398,6 +424,11 @@ class _LessonSelectionScreenState extends State<LessonSelectionScreen> {
                 ),
               Consumer<ProgressService>(
                 builder: (context, progress, _) {
+                  final bool isFirstCategory = _categoryList.isNotEmpty &&
+                      activeCategory == _categoryList.first;
+                  final bool showTutorial =
+                      !_hasSeenMapTutorial && isFirstCategory;
+
                   return _LessonMap(
                     key: ValueKey(activeCategory ?? 'ALL'),
                     plans: _filteredPlans,
@@ -408,6 +439,8 @@ class _LessonSelectionScreenState extends State<LessonSelectionScreen> {
                     onScrolled: (val) => _hasScrolled = val,
                     categoryList: _categoryList,
                     activeCategory: activeCategory,
+                    showTutorial: showTutorial,
+                    onDismissTutorial: _dismissTutorialForever,
                     onSelectCategory: (newCat) {
                       MainContainer.of(context)?.selectCategory(newCat);
                     },
@@ -431,6 +464,8 @@ class _LessonMap extends StatefulWidget {
   final ValueChanged<bool> onScrolled;
   final List<String> categoryList;
   final String? activeCategory;
+  final bool showTutorial;
+  final VoidCallback onDismissTutorial;
   final ValueChanged<String>? onSelectCategory;
 
   const _LessonMap({
@@ -443,6 +478,8 @@ class _LessonMap extends StatefulWidget {
     required this.onScrolled,
     required this.categoryList,
     required this.activeCategory,
+    required this.showTutorial,
+    required this.onDismissTutorial,
     this.onSelectCategory,
   });
 
@@ -453,6 +490,7 @@ class _LessonMap extends StatefulWidget {
 class _LessonMapState extends State<_LessonMap> {
   DateTime? _lastCategorySwitchTime;
   double _accumulatedOverscroll = 0.0;
+  bool _hasDismissedTutorial = false;
 
   static const List<String> _thaiConsonants = [
     'ก',
@@ -501,11 +539,39 @@ class _LessonMapState extends State<_LessonMap> {
   @override
   void initState() {
     super.initState();
+    _checkTutorialStatus();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         _restoreScrollPosition();
       }
     });
+  }
+
+  Future<void> _checkTutorialStatus() async {
+    final prefs = await SharedPreferences.getInstance();
+    final hasSeen = prefs.getBool('has_seen_lesson_map_tutorial') ?? false;
+    if (hasSeen && mounted) {
+      setState(() {
+        _hasDismissedTutorial = true;
+      });
+    }
+  }
+
+  Future<void> _dismissTutorialForever() async {
+    if (_hasDismissedTutorial) return;
+    setState(() {
+      _hasDismissedTutorial = true;
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('has_seen_lesson_map_tutorial', true);
+  }
+
+  @override
+  void didUpdateWidget(_LessonMap oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.activeCategory != widget.activeCategory) {
+      _dismissTutorialForever();
+    }
   }
 
   void _restoreScrollPosition() {
@@ -722,8 +788,11 @@ class _LessonMapState extends State<_LessonMap> {
     double endX,
     double endY,
   ) {
-    const iconHalfSize = 40.0;
+    const iconHalfSize = 20.0;
     final direction = Offset(endX - startX, endY - startY);
+    if (direction.distance == 0) {
+      return [Offset(startX, startY), Offset(endX, endY)];
+    }
     final inset = iconHalfSize / direction.distance;
 
     return [
@@ -749,157 +818,288 @@ class _LessonMapState extends State<_LessonMap> {
 
     return NotificationListener<ScrollNotification>(
       onNotification: _handleScrollNotification,
-      child: CustomScrollView(
-        controller: widget.scrollController,
-        physics: const AlwaysScrollableScrollPhysics(
-          parent: BouncingScrollPhysics(),
-        ),
-        slivers: categoryNames.isEmpty
-            ? [
-                SliverFillRemaining(
-                  hasScrollBody: false,
-                  child: Center(
-                    child: ThaiEmptyState(
-                      icon: Icons.folder_open_rounded,
-                      title: "No lessons available yet!",
-                      subtitle: "Please check back later for new content.",
+      child: Stack(
+        children: [
+          CustomScrollView(
+            controller: widget.scrollController,
+            physics: const AlwaysScrollableScrollPhysics(
+              parent: BouncingScrollPhysics(),
+            ),
+            slivers: categoryNames.isEmpty
+                ? [
+                    SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: Center(
+                        child: ThaiEmptyState(
+                          icon: Icons.folder_open_rounded,
+                          title: "No lessons available yet!",
+                          subtitle: "Please check back later for new content.",
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-              ]
-            : [
-                for (
-                  var categoryIndex = 0;
-                  categoryIndex < categoryNames.length;
-                  categoryIndex++
-                ) ...[
-                  SliverPadding(
-                    padding: EdgeInsets.only(
-                      left: 36,
-                      right: 36,
-                      top: categoryIndex == 0 ? 28 : 12,
-                    ),
-                    sliver: SliverList.builder(
-                      itemCount:
-                          plansByCategory[categoryNames[categoryIndex]]!.length,
-                      itemBuilder: (context, index) {
-                        const alignments = [0.0, -0.5, 0.0, 0.5];
-                        final textScale = MediaQuery.of(context).textScaler.scale(1.0);
-                        final rowHeight = (120.0 * (1.0 + (textScale - 1.0) * 0.45)).clamp(120.0, 165.0);
-                        final categoryPlans =
-                            plansByCategory[categoryNames[categoryIndex]]!;
-                        final plan = categoryPlans[index];
-                        final align = alignments[index % alignments.length];
-                        final previousAlign = index == 0
-                            ? null
-                            : alignments[(index - 1) % alignments.length];
-                        final consonantIndex =
-                            categoryConsonantStarts[categoryIndex] + index ~/ 2;
-                        return Consumer<ProgressService>(
-                          builder: (context, progress, _) => SizedBox(
-                            height: rowHeight,
-                            child: LayoutBuilder(
-                              builder: (context, constraints) {
-                                final width = constraints.maxWidth;
-                                double xFor(double value) =>
-                                    width / 2 + value * (width - 80) / 2;
-                                final connectorPoints = previousAlign == null
+                  ]
+                : [
+                    for (
+                      var categoryIndex = 0;
+                      categoryIndex < categoryNames.length;
+                      categoryIndex++
+                    ) ...[
+                      SliverPadding(
+                        padding: EdgeInsets.only(
+                          left: 36,
+                          right: 36,
+                          top: categoryIndex == 0 ? 28 : 12,
+                        ),
+                        sliver: SliverList.builder(
+                          itemCount:
+                              plansByCategory[categoryNames[categoryIndex]]!
+                                  .length,
+                          itemBuilder: (context, index) {
+                            const alignments = [0.0, -0.5, 0.0, 0.5];
+                            final textScale =
+                                MediaQuery.of(context).textScaler.scale(1.0);
+                            final rowHeight =
+                                (120.0 * (1.0 + (textScale - 1.0) * 0.45))
+                                    .clamp(120.0, 165.0);
+                            final categoryPlans =
+                                plansByCategory[categoryNames[categoryIndex]]!;
+                            final plan = categoryPlans[index];
+                            final align = alignments[index % alignments.length];
+                            final nextAlign =
+                                (index == categoryPlans.length - 1)
                                     ? null
-                                    : _connectorEdgePoints(
-                                        xFor(previousAlign),
-                                        -12,
-                                        xFor(align),
-                                        rowHeight - 12,
-                                      );
-                                return Stack(
-                                  clipBehavior: Clip.none,
-                                  children: [
-                                    if (previousAlign != null)
-                                      Positioned(
-                                        top: -60,
-                                        bottom: -60,
-                                        left: 0,
-                                        right: 0,
-                                        child: IgnorePointer(
-                                          child: RepaintBoundary(
-                                            child: CustomPaint(
-                                              painter: MapPathPainter(
-                                                points: connectorPoints!,
-                                                color: Colors.blueGrey
-                                                    .withValues(alpha: 0.15),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    if (index.isOdd)
-                                      Positioned.fill(
-                                        child: IgnorePointer(
-                                          child: Align(
-                                            alignment: Alignment(
-                                              align < 0 ? 0.8 : -0.8,
-                                              0,
-                                            ),
-                                            child: Text(
-                                              _thaiConsonants[consonantIndex %
-                                                  _thaiConsonants.length],
-                                              textScaler: TextScaler.noScaling,
-                                              style: TextStyle(
-                                                fontSize: 90,
-                                                fontWeight: FontWeight.bold,
-                                                color: theme
-                                                    .textTheme
-                                                    .bodyLarge
-                                                    ?.color
-                                                    ?.withValues(alpha: 0.08),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    Positioned.fill(
-                                      child: MapNode(
-                                        plan: plan,
-                                        completed: progress.getCompleted(
-                                          plan.id,
-                                        ),
-                                        total: plan.steps.length,
-                                        alignment: align,
-                                        onLongPress: () =>
-                                            _showOptions(context, plan),
-                                        onTap: () async {
-                                          progress.updateLastLesson(plan.id);
-                                          await Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (_) => LessonScreen(
-                                                category: plan.category,
-                                                lessonId: plan.id,
-                                              ),
-                                            ),
+                                    : alignments[
+                                        (index + 1) % alignments.length];
+                            final consonantIndex =
+                                categoryConsonantStarts[categoryIndex] +
+                                    index ~/ 2;
+                            return Consumer<ProgressService>(
+                              builder: (context, progress, _) => SizedBox(
+                                height: rowHeight,
+                                child: LayoutBuilder(
+                                  builder: (context, constraints) {
+                                    final width = constraints.maxWidth;
+                                    double xFor(double value) =>
+                                        width / 2 + value * (width - 80) / 2;
+                                    final yCurrent = rowHeight / 2 - 12;
+                                    final yNext = rowHeight * 1.5 - 12;
+                                    final connectorPoints = nextAlign == null
+                                        ? null
+                                        : _connectorEdgePoints(
+                                            xFor(align),
+                                            yCurrent,
+                                            xFor(nextAlign),
+                                            yNext,
                                           );
-                                          widget.onReturn();
-                                        },
-                                      ),
-                                    ),
-                                  ],
-                                );
-                              },
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: SizedBox(
-                      height: categoryIndex == categoryNames.length - 1
-                          ? 144
-                          : 24,
-                    ),
-                  ),
-                ],
+                                    return Stack(
+                                      clipBehavior: Clip.none,
+                                      children: [
+                                        if (nextAlign != null)
+                                          Positioned(
+                                            top: 0,
+                                            bottom: -rowHeight,
+                                            left: 0,
+                                            right: 0,
+                                            child: IgnorePointer(
+                                              child: RepaintBoundary(
+                                                child: CustomPaint(
+                                                  painter: MapPathPainter(
+                                                    points: connectorPoints!,
+                                                    color: Colors.blueGrey
+                                                        .withValues(
+                                                      alpha: 0.15,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        if (index.isOdd)
+                                          Positioned.fill(
+                                            child: IgnorePointer(
+                                              child: Align(
+                                                alignment: Alignment(
+                                                  align < 0 ? 0.8 : -0.8,
+                                                  0,
+                                                ),
+                                                child: Text(
+                                                  _thaiConsonants[
+                                                      consonantIndex %
+                                                          _thaiConsonants.length],
+                                                  textScaler:
+                                                      TextScaler.noScaling,
+                                                  style: TextStyle(
+                                                    fontSize: 90,
+                                                    fontWeight: FontWeight.bold,
+                                                    color: theme
+                                                        .textTheme
+                                                        .bodyLarge
+                                                        ?.color
+                                                        ?.withValues(
+                                                          alpha: 0.08,
+                                                        ),
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        Positioned.fill(
+                                          child: MapNode(
+                                            plan: plan,
+                                            completed: progress.getCompleted(
+                                              plan.id,
+                                            ),
+                                            total: plan.steps.length,
+                                            alignment: align,
+                                            onLongPress: () =>
+                                                _showOptions(context, plan),
+                                            onTap: () async {
+                                              widget.onDismissTutorial();
+                                              progress.updateLastLesson(plan.id);
+                                              await Navigator.push(
+                                                context,
+                                                MaterialPageRoute(
+                                                  builder: (_) => LessonScreen(
+                                                    category: plan.category,
+                                                    lessonId: plan.id,
+                                                  ),
+                                                ),
+                                              );
+                                              widget.onReturn();
+                                            },
+                                          ),
+                                        ),
+                                      ],
+                                    );
+                                  },
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                      SliverToBoxAdapter(
+                        child: SizedBox(
+                          height: categoryIndex == categoryNames.length - 1
+                              ? 144
+                              : 24,
+                        ),
+                      ),
+                    ],
+                  ],
+          ),
+          Positioned(
+            bottom: 0,
+            left: 0,
+            right: 0,
+            child: AnimatedOpacity(
+              duration: const Duration(milliseconds: 350),
+              opacity:
+                  (widget.showTutorial && categoryNames.isNotEmpty) ? 1.0 : 0.0,
+              child: IgnorePointer(
+                ignoring: !widget.showTutorial,
+                child: const _AnimatedScrollGuideBanner(),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AnimatedScrollGuideBanner extends StatefulWidget {
+  const _AnimatedScrollGuideBanner();
+
+  @override
+  State<_AnimatedScrollGuideBanner> createState() =>
+      __AnimatedScrollGuideBannerState();
+}
+
+class __AnimatedScrollGuideBannerState
+    extends State<_AnimatedScrollGuideBanner>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _bounceAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 800),
+    )..repeat(reverse: true);
+
+    _bounceAnimation = Tween<double>(begin: 4.0, end: -2.0).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final primaryColor = Theme.of(context).colorScheme.primary;
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.only(
+        left: 16,
+        right: 16,
+        top: 12,
+        bottom: 6,
+      ),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Colors.black.withValues(alpha: 0.00),
+            Colors.black.withValues(alpha: 0.40),
+            Colors.black.withValues(alpha: 0.80),
+          ],
+        ),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Text(
+            "Scroll up for the next lesson",
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+              letterSpacing: 0.2,
+              shadows: [
+                Shadow(
+                  offset: Offset(0, 1),
+                  blurRadius: 3.0,
+                  color: Colors.black54,
+                ),
               ],
+            ),
+          ),
+          const SizedBox(height: 1),
+          AnimatedBuilder(
+            animation: _bounceAnimation,
+            builder: (context, child) {
+              return Transform.translate(
+                offset: Offset(0, _bounceAnimation.value),
+                child: child,
+              );
+            },
+            child: Icon(
+              Icons.keyboard_double_arrow_up_rounded,
+              color: primaryColor,
+              size: 20,
+            ),
+          ),
+        ],
       ),
     );
   }

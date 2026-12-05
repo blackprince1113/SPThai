@@ -10,7 +10,9 @@ import 'package:superthai/ui/theme/app_theme.dart';
 import 'package:superthai/core/services/auth_service.dart';
 
 class MainContainer extends StatefulWidget {
-  const MainContainer({super.key});
+  final int initialIndex;
+
+  const MainContainer({super.key, this.initialIndex = 0});
 
   static MainContainerState? of(BuildContext context) =>
       context.findAncestorStateOfType<MainContainerState>();
@@ -21,10 +23,22 @@ class MainContainer extends StatefulWidget {
 
 class MainContainerState extends State<MainContainer> {
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  int _selectedIndex = 0;
+  late int _selectedIndex;
   String? _selectedCategory;
 
-  final List<bool> _loadedPages = [true, false, false, false];
+  late final List<bool> _loadedPages;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedIndex = widget.initialIndex;
+    _loadedPages = [
+      true,
+      widget.initialIndex == 1,
+      widget.initialIndex == 2,
+      widget.initialIndex == 3,
+    ];
+  }
 
   int get selectedIndex => _selectedIndex;
   String? get selectedCategory => _selectedCategory;
