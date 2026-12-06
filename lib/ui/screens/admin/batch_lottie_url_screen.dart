@@ -148,9 +148,9 @@ class _BatchLottieUrlScreenState extends State<BatchLottieUrlScreen> {
 
     final confirm = await ThaiDialogs.showConfirmDialog(
       context,
-      title: "Confirm Import Lottie URLs",
+      title: "Confirm Import Lottie Images",
       content:
-          "Do you want to import Lottie URLs starting from sequence index $startNum to $endNum?\n\n(Only Lottie URL fields in Firebase will be updated.)",
+          "Do you want to import Lottie images starting from sequence index $startNum to $endNum?\n\n(Only Lottie image fields in Firebase will be updated.)",
       confirmLabel: "Start",
       cancelLabel: "Cancel",
     );
@@ -299,7 +299,7 @@ class _BatchLottieUrlScreenState extends State<BatchLottieUrlScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Successfully updated $completedCount Lottie URLs.',
+              'Successfully updated $completedCount Lottie images.',
             ),
           ),
         );
@@ -334,7 +334,7 @@ class _BatchLottieUrlScreenState extends State<BatchLottieUrlScreen> {
       child: Scaffold(
         backgroundColor: theme.scaffoldBackgroundColor,
         appBar: const ThaiAppBar(
-          title: "Import Lottie URLs",
+          title: "Import Lottie Images",
           showProfile: false,
           centerTitle: true,
         ),
@@ -346,7 +346,7 @@ class _BatchLottieUrlScreenState extends State<BatchLottieUrlScreen> {
               const ThaiInfoBox(
                 icon: Icons.animation_rounded,
                 text:
-                    "Automatically assigns Lottie URLs starting from the number in your link up to the specified end number.\nSequence: Category icon first, followed by lessons in that category.\n(Only modifies Lottie URL fields in Firebase. All other data remains untouched.)",
+                    "Automatically assigns Lottie images starting from the number in your link up to the specified end number.\nSequence: Category icon first, followed by lessons in that category.\n(Only modifies Lottie image fields in Firebase. All other data remains untouched.)",
                 color: accentColor,
               ),
               const SizedBox(height: 20),

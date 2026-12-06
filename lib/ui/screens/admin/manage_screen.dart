@@ -78,6 +78,19 @@ class ManageScreen extends StatelessWidget {
                     },
                   ),
                   ThaiSettingsTile(
+                    icon: Icons.animation_rounded,
+                    title: "Import Lottie Images",
+                    color: Colors.pink,
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const BatchLottieUrlScreen(),
+                        ),
+                      );
+                    },
+                  ),
+                  ThaiSettingsTile(
                     icon: Icons.volume_up_rounded,
                     title: "Export Audio Lists",
                     color: Colors.teal,
@@ -99,19 +112,6 @@ class ManageScreen extends StatelessWidget {
                         context,
                         MaterialPageRoute(
                           builder: (_) => const BackupScreen(),
-                        ),
-                      );
-                    },
-                  ),
-                  ThaiSettingsTile(
-                    icon: Icons.animation_rounded,
-                    title: "Import Lottie URLs",
-                    color: Colors.pink,
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const BatchLottieUrlScreen(),
                         ),
                       );
                     },
