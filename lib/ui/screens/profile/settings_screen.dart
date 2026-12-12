@@ -44,242 +44,299 @@ class SettingsScreen extends StatelessWidget {
 
                   if (isAdmin) ...[
                     _buildSectionTitle(context, "Admin Management"),
-                    ThaiSettingsGroup(children: [
-                      ThaiSettingsTile(
-                        icon: Icons.admin_panel_settings_rounded,
-                        title: "Manage",
-                        color: Colors.deepPurple,
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => const ManageScreen(),
-                            ),
-                          );
-                        },
-                      ),
-                    ]),
+                    ThaiSettingsGroup(
+                      children: [
+                        ThaiSettingsTile(
+                          icon: Icons.admin_panel_settings_rounded,
+                          title: "Manage",
+                          color: Colors.deepPurple,
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const ManageScreen(),
+                              ),
+                            );
+                          },
+                        ),
+                      ],
+                    ),
                     const SizedBox(height: 32),
                   ],
 
                   _buildSectionTitle(context, "General"),
-                  ThaiSettingsGroup(children: [
-                    if (!isGuest)
+                  ThaiSettingsGroup(
+                    children: [
+                      if (!isGuest)
+                        Consumer<ThemeService>(
+                          builder: (context, theme, _) {
+                            return ThaiSettingsTile(
+                              icon: Icons.person_outline_rounded,
+                              title: "Edit Profile",
+                              color: theme.primaryColor,
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => const EditProfileScreen(),
+                                  ),
+                                );
+                              },
+                            );
+                          },
+                        ),
                       Consumer<ThemeService>(
                         builder: (context, theme, _) {
                           return ThaiSettingsTile(
-                            icon: Icons.person_outline_rounded,
-                            title: "Edit Profile",
+                            icon: Icons.auto_awesome_rounded,
+                            title: "Learning Preferences",
                             color: theme.primaryColor,
                             onTap: () {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (_) => const EditProfileScreen(),
+                                  builder: (_) => const OnboardingScreen(),
                                 ),
                               );
                             },
                           );
                         },
                       ),
-                    Consumer<ThemeService>(
-                      builder: (context, theme, _) {
-                        return ThaiSettingsTile(
-                          icon: Icons.auto_awesome_rounded,
-                          title: "Learning Preferences",
-                          color: theme.primaryColor,
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => const OnboardingScreen(),
-                              ),
-                            );
-                          },
-                        );
-                      },
-                    ),
-                  ]),
+                    ],
+                  ),
                   const SizedBox(height: 32),
                   _buildSectionTitle(context, "Appearance"),
-                  ThaiSettingsGroup(children: [
-                    Consumer<ThemeService>(
-                      builder: (context, theme, _) {
-                        return ThaiSettingsTile(
-                          icon: Icons.dark_mode_outlined,
-                          title: "Dark Mode",
-                          color: theme.primaryColor,
-                          isSwitch: true,
-                          switchValue: theme.isDarkMode,
-                          onSwitchChanged: (val) => theme.toggleTheme(val),
-                        );
-                      },
-                    ),
-                    Consumer<ThemeService>(
-                      builder: (context, theme, _) {
-                        return Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10.2),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.all(8),
-                                    decoration: BoxDecoration(
-                                      color: theme.primaryColor.withValues(alpha: 0.1),
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                    child: Icon(Icons.palette_outlined, color: theme.primaryColor, size: 22),
-                                  ),
-                                  const SizedBox(width: 16),
-                                  const Expanded(
-                                    child: Text(
-                                      "Theme Color",
-                                      style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 16),
-                              SizedBox(
-                                height: 45,
-                                child: ListView(
-                                  scrollDirection: Axis.horizontal,
+                  ThaiSettingsGroup(
+                    children: [
+                      Consumer<ThemeService>(
+                        builder: (context, theme, _) {
+                          return ThaiSettingsTile(
+                            icon: Icons.dark_mode_outlined,
+                            title: "Dark Mode",
+                            color: theme.primaryColor,
+                            isSwitch: true,
+                            switchValue: theme.isDarkMode,
+                            onSwitchChanged: (val) => theme.toggleTheme(val),
+                          );
+                        },
+                      ),
+                      Consumer<ThemeService>(
+                        builder: (context, theme, _) {
+                          return Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 10.2,
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
                                   children: [
-                                    _buildColorOption(context, theme, const Color(0xFFFF9800)),
-                                    _buildColorOption(context, theme, Colors.blue),
-                                    _buildColorOption(context, theme, Colors.teal),
-                                    _buildColorOption(context, theme, Colors.pink),
-                                    _buildColorOption(context, theme, Colors.purple),
-                                    _buildColorOption(context, theme, Colors.green),
-                                    _buildColorOption(context, theme, Colors.red),
-                                    _buildColorOption(context, theme, Colors.indigo),
+                                    Container(
+                                      padding: const EdgeInsets.all(8),
+                                      decoration: BoxDecoration(
+                                        color: theme.primaryColor.withValues(
+                                          alpha: 0.1,
+                                        ),
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      child: Icon(
+                                        Icons.palette_outlined,
+                                        color: theme.primaryColor,
+                                        size: 22,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 16),
+                                    const Expanded(
+                                      child: Text(
+                                        "Theme Color",
+                                        style: TextStyle(
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ),
                                   ],
                                 ),
-                              ),
-                            ],
-                          ),
-                        );
-                      },
-                    ),
-                    Consumer<ThemeService>(
-                      builder: (context, theme, _) {
-                        final scalePercent = (theme.uiScale * 100).round();
-                        final accentColor = theme.primaryColor;
-                        return Padding(
-                          padding: const EdgeInsets.only(
-                            left: 16,
-                            right: 16,
-                            top: 16,
-                            bottom: 12,
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.all(8),
-                                    decoration: BoxDecoration(
-                                      color: accentColor.withValues(alpha: 0.1),
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                    child: Icon(
-                                      Icons.format_size_rounded,
-                                      color: accentColor,
-                                      size: 22,
-                                    ),
+                                const SizedBox(height: 16),
+                                SizedBox(
+                                  height: 45,
+                                  child: ListView(
+                                    scrollDirection: Axis.horizontal,
+                                    children: [
+                                      _buildColorOption(
+                                        context,
+                                        theme,
+                                        const Color(0xFFFF9800),
+                                      ),
+                                      _buildColorOption(
+                                        context,
+                                        theme,
+                                        Colors.blue,
+                                      ),
+                                      _buildColorOption(
+                                        context,
+                                        theme,
+                                        Colors.teal,
+                                      ),
+                                      _buildColorOption(
+                                        context,
+                                        theme,
+                                        Colors.pink,
+                                      ),
+                                      _buildColorOption(
+                                        context,
+                                        theme,
+                                        Colors.purple,
+                                      ),
+                                      _buildColorOption(
+                                        context,
+                                        theme,
+                                        Colors.green,
+                                      ),
+                                      _buildColorOption(
+                                        context,
+                                        theme,
+                                        Colors.red,
+                                      ),
+                                      _buildColorOption(
+                                        context,
+                                        theme,
+                                        Colors.indigo,
+                                      ),
+                                    ],
                                   ),
-                                  const SizedBox(width: 16),
-                                  const Expanded(
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          "UI & Text Size",
-                                          style: TextStyle(
-                                            fontSize: 15,
-                                            fontWeight: FontWeight.w500,
-                                          ),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      ),
+                      Consumer<ThemeService>(
+                        builder: (context, theme, _) {
+                          final scalePercent = (theme.uiScale * 100).round();
+                          final accentColor = theme.primaryColor;
+                          return Padding(
+                            padding: const EdgeInsets.only(
+                              left: 16,
+                              right: 16,
+                              top: 16,
+                              bottom: 12,
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.all(8),
+                                      decoration: BoxDecoration(
+                                        color: accentColor.withValues(
+                                          alpha: 0.1,
                                         ),
-                                        Text(
-                                          "ปรับขนาดให้พอดีกับหน้าจอ",
-                                          style: TextStyle(
-                                            fontSize: 12,
-                                            color: Colors.grey,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 10,
-                                      vertical: 4,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: accentColor.withValues(alpha: 0.15),
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                    child: Text(
-                                      "$scalePercent%",
-                                      style: TextStyle(
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      child: Icon(
+                                        Icons.format_size_rounded,
                                         color: accentColor,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 13,
+                                        size: 22,
                                       ),
                                     ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 8),
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  const SizedBox(
-                                    width: 38,
-                                    child: Center(
-                                      child: Icon(
-                                        Icons.text_fields_rounded,
-                                        size: 16,
-                                        color: Colors.grey,
+                                    const SizedBox(width: 16),
+                                    const Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            "UI & Text Size",
+                                            style: TextStyle(
+                                              fontSize: 15,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                          Text(
+                                            "ปรับขนาดให้พอดีกับหน้าจอ",
+                                            style: TextStyle(
+                                              fontSize: 12,
+                                              color: Colors.grey,
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
-                                  ),
-                                  Expanded(
-                                    child: Slider(
-                                      value: theme.uiScale.clamp(0.80, 1.50),
-                                      min: 0.80,
-                                      max: 1.50,
-                                      divisions: 14,
-                                      label: "$scalePercent%",
-                                      activeColor: accentColor,
-                                      onChanged: (val) {
-                                        theme.setUiScale(
-                                          double.parse(val.toStringAsFixed(2)),
-                                        );
-                                      },
-                                    ),
-                                  ),
-                                  const SizedBox(
-                                    width: 38,
-                                    child: Center(
-                                      child: Icon(
-                                        Icons.text_fields_rounded,
-                                        size: 24,
-                                        color: Colors.grey,
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                        vertical: 4,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: accentColor.withValues(
+                                          alpha: 0.15,
+                                        ),
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      child: Text(
+                                        "$scalePercent%",
+                                        style: TextStyle(
+                                          color: accentColor,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 13,
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        );
-                      },
-                    ),
-                  ]),
+                                  ],
+                                ),
+                                const SizedBox(height: 8),
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    const SizedBox(
+                                      width: 38,
+                                      child: Center(
+                                        child: Icon(
+                                          Icons.text_fields_rounded,
+                                          size: 16,
+                                          color: Colors.grey,
+                                        ),
+                                      ),
+                                    ),
+                                    Expanded(
+                                      child: Slider(
+                                        value: theme.uiScale.clamp(0.80, 1.50),
+                                        min: 0.80,
+                                        max: 1.50,
+                                        divisions: 14,
+                                        label: "$scalePercent%",
+                                        activeColor: accentColor,
+                                        onChanged: (val) {
+                                          theme.setUiScale(
+                                            double.parse(
+                                              val.toStringAsFixed(2),
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                    const SizedBox(
+                                      width: 38,
+                                      child: Center(
+                                        child: Icon(
+                                          Icons.text_fields_rounded,
+                                          size: 24,
+                                          color: Colors.grey,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
 
                   const SizedBox(height: 40),
 
@@ -301,7 +358,9 @@ class SettingsScreen extends StatelessWidget {
                       style: TextButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         backgroundColor:
-                            (isGuest ? Theme.of(context).primaryColor : Colors.red)
+                            (isGuest
+                                    ? Theme.of(context).primaryColor
+                                    : Colors.red)
                                 .withValues(alpha: 0.1),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(15),
@@ -309,12 +368,16 @@ class SettingsScreen extends StatelessWidget {
                       ),
                       icon: Icon(
                         isGuest ? Icons.login_rounded : Icons.logout_rounded,
-                        color: isGuest ? Theme.of(context).primaryColor : Colors.red,
+                        color: isGuest
+                            ? Theme.of(context).primaryColor
+                            : Colors.red,
                       ),
                       label: Text(
                         isGuest ? "Login / Sign Up" : "Logout",
                         style: TextStyle(
-                          color: isGuest ? Theme.of(context).primaryColor : Colors.red,
+                          color: isGuest
+                              ? Theme.of(context).primaryColor
+                              : Colors.red,
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
                         ),
@@ -328,12 +391,16 @@ class SettingsScreen extends StatelessWidget {
                       builder: (context, snapshot) {
                         final version = snapshot.data?.version ?? "1.2.8";
                         final buildNumber = snapshot.data?.buildNumber;
-                        final buildText = (buildNumber != null && buildNumber.isNotEmpty)
+                        final buildText =
+                            (buildNumber != null && buildNumber.isNotEmpty)
                             ? " (Build $buildNumber)"
                             : "";
                         return Text(
                           "Version $version$buildText",
-                          style: const TextStyle(color: Colors.grey, fontSize: 12),
+                          style: const TextStyle(
+                            color: Colors.grey,
+                            fontSize: 12,
+                          ),
                         );
                       },
                     ),
@@ -347,8 +414,6 @@ class SettingsScreen extends StatelessWidget {
       },
     );
   }
-
-
 
   Widget _buildProfileHeader(
     BuildContext context,
@@ -473,7 +538,11 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildColorOption(BuildContext context, ThemeService theme, Color color) {
+  Widget _buildColorOption(
+    BuildContext context,
+    ThemeService theme,
+    Color color,
+  ) {
     final isSelected = theme.primaryColor.toARGB32() == color.toARGB32();
     return GestureDetector(
       onTap: () => theme.setPrimaryColor(color),
@@ -486,7 +555,8 @@ class SettingsScreen extends StatelessWidget {
           shape: BoxShape.circle,
           border: isSelected
               ? Border.all(
-                  color: Theme.of(context).textTheme.bodyLarge?.color ??
+                  color:
+                      Theme.of(context).textTheme.bodyLarge?.color ??
                       Colors.black,
                   width: 3,
                 )

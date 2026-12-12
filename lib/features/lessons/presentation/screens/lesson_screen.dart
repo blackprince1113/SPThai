@@ -202,8 +202,8 @@ class _LessonScreenState extends State<LessonScreen> {
           return Scaffold(body: _buildLoadingScreen());
         }
 
-        final categoryBgUrl =
-            _viewModel.currentPlan?.categoryBackgroundImageUrl?.trim();
+        final categoryBgUrl = _viewModel.currentPlan?.categoryBackgroundImageUrl
+            ?.trim();
 
         return Scaffold(
           body: Stack(

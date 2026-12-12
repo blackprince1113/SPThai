@@ -65,9 +65,7 @@ class MainContainerState extends State<MainContainer> {
   void switchToCreate([LessonPlan? plan]) {
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => CreateScreen(existingPlan: plan),
-      ),
+      MaterialPageRoute(builder: (_) => CreateScreen(existingPlan: plan)),
     );
   }
 

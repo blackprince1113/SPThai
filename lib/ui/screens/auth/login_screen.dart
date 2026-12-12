@@ -167,7 +167,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: 10),
                     OutlinedButton(
-                      onPressed: isSending ? null : () => Navigator.pop(dialogContext),
+                      onPressed: isSending
+                          ? null
+                          : () => Navigator.pop(dialogContext),
                       style: OutlinedButton.styleFrom(
                         minimumSize: const Size(double.infinity, 55),
                         shape: RoundedRectangleBorder(
@@ -237,9 +239,9 @@ class _LoginScreenState extends State<LoginScreen> {
               Text(
                 "SuperThai",
                 style: theme.textTheme.headlineLarge?.copyWith(
-                      color: AppTheme.primaryColor,
-                      fontWeight: FontWeight.w900,
-                    ),
+                  color: AppTheme.primaryColor,
+                  fontWeight: FontWeight.w900,
+                ),
               ),
               const SizedBox(height: 8),
               Text(

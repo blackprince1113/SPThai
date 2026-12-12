@@ -134,7 +134,7 @@ class _CreateScreenState extends State<CreateScreen> {
     if (!_stepSelectorController.hasClients) return;
     final position = _stepSelectorController.position;
     const itemWidth = 44.0;
-    const itemExtent = 50.0; // Item width plus the selector's 6px gap.
+    const itemExtent = 50.0;
     final centeredOffset =
         index * itemExtent - (position.viewportDimension - itemWidth) / 2;
     final target = centeredOffset
@@ -470,7 +470,10 @@ class _CreateScreenState extends State<CreateScreen> {
 
         if (lessonStep.choices.length <= choiceIndex) {
           lessonStep.choices.addAll(
-            List.generate(choiceIndex - lessonStep.choices.length + 1, (_) => ''),
+            List.generate(
+              choiceIndex - lessonStep.choices.length + 1,
+              (_) => '',
+            ),
           );
         }
         lessonStep.choices[choiceIndex] = value;

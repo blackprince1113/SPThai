@@ -38,12 +38,14 @@ class _CategoryPickerState extends State<CategoryPicker> {
       }
     }
     _allCategories = categoriesMap.entries
-        .map((e) => {
-              'name': e.key,
-              'emoji': e.value['emoji'] ?? '🎯',
-              'lottieUrl': e.value['lottieUrl'] ?? '',
-              'bgUrl': e.value['bgUrl'] ?? '',
-            })
+        .map(
+          (e) => {
+            'name': e.key,
+            'emoji': e.value['emoji'] ?? '🎯',
+            'lottieUrl': e.value['lottieUrl'] ?? '',
+            'bgUrl': e.value['bgUrl'] ?? '',
+          },
+        )
         .toList();
     _filteredCategories = List.from(_allCategories);
     if (mounted) {
@@ -54,8 +56,9 @@ class _CategoryPickerState extends State<CategoryPicker> {
   void _filterCategories(String query) {
     setState(() {
       _filteredCategories = _allCategories
-          .where((cat) =>
-              cat['name']!.toLowerCase().contains(query.toLowerCase()))
+          .where(
+            (cat) => cat['name']!.toLowerCase().contains(query.toLowerCase()),
+          )
           .toList();
     });
   }
@@ -148,17 +151,17 @@ class _CategoryPickerState extends State<CategoryPicker> {
           Expanded(
             child: _isLoading
                 ? const Center(child: CircularProgressIndicator())
-                    : ListView.builder(
-                        padding: const EdgeInsets.symmetric(horizontal: 24),
-                        itemCount: _filteredCategories.length,
-                        itemBuilder: (context, index) {
-                          final cat = _filteredCategories[index];
-                          return _CategoryItem(
-                            cat: cat,
-                            onTap: () => Navigator.pop(context, cat),
-                          );
-                        },
-                      ),
+                : ListView.builder(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    itemCount: _filteredCategories.length,
+                    itemBuilder: (context, index) {
+                      final cat = _filteredCategories[index];
+                      return _CategoryItem(
+                        cat: cat,
+                        onTap: () => Navigator.pop(context, cat),
+                      );
+                    },
+                  ),
           ),
         ],
       ),
@@ -206,10 +209,7 @@ class _CategoryItem extends StatelessWidget {
             ),
             title: Text(
               cat['name']!,
-              style: const TextStyle(
-                fontWeight: FontWeight.w600,
-                fontSize: 16,
-              ),
+              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
             ),
           ),
         ),

@@ -130,10 +130,7 @@ class _ConversationTakePageState extends State<ConversationTakePage> {
                 padding: const EdgeInsets.all(24),
                 child: SizedBox(
                   width: double.infinity,
-                  child: ThaiButton(
-                    text: "NEXT MESSAGE",
-                    onPressed: _showNext,
-                  ),
+                  child: ThaiButton(text: "NEXT MESSAGE", onPressed: _showNext),
                 ),
               ),
           ],

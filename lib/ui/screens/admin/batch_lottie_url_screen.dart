@@ -57,7 +57,8 @@ class BatchLottieUrlScreen extends StatefulWidget {
 
 class _BatchLottieUrlScreenState extends State<BatchLottieUrlScreen> {
   final TextEditingController _urlController = TextEditingController(
-    text: 'https://pub-1c6dc207289e4bc2b1a835c8baa88092.r2.dev/annimations/1.lottie',
+    text:
+        'https://pub-1c6dc207289e4bc2b1a835c8baa88092.r2.dev/annimations/1.lottie',
   );
   final TextEditingController _endNumController = TextEditingController();
 
@@ -121,7 +122,9 @@ class _BatchLottieUrlScreenState extends State<BatchLottieUrlScreen> {
     if (startNum == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Could not parse start number from link (e.g. 1.lottie).'),
+          content: Text(
+            'Could not parse start number from link (e.g. 1.lottie).',
+          ),
         ),
       );
       return;
@@ -182,7 +185,6 @@ class _BatchLottieUrlScreenState extends State<BatchLottieUrlScreen> {
       for (final category in categoryOrder) {
         final lessons = groups[category]!;
 
-        // 1. Category Icon
         if (globalIndex >= startNum && globalIndex <= endNum) {
           final catUrl = _generateUrl(baseUrl, globalIndex);
           tasks.add(
@@ -197,7 +199,6 @@ class _BatchLottieUrlScreenState extends State<BatchLottieUrlScreen> {
         }
         globalIndex++;
 
-        // 2. Lessons in category
         for (final lesson in lessons) {
           if (globalIndex >= startNum && globalIndex <= endNum) {
             final lessonUrl = _generateUrl(baseUrl, globalIndex);
@@ -239,22 +240,14 @@ class _BatchLottieUrlScreenState extends State<BatchLottieUrlScreen> {
 
         try {
           if (task.isCategoryIcon) {
-            // Update ONLY categoryLottieUrl field across all lesson docs in this category
             for (final plan in task.lessonsToUpdate) {
-              await firestore
-                  .collection('lesson_plans_v2')
-                  .doc(plan.id)
-                  .update({
-                'categoryLottieUrl': task.generatedUrl,
-              });
+              await firestore.collection('lesson_plans_v2').doc(plan.id).update(
+                {'categoryLottieUrl': task.generatedUrl},
+              );
             }
           } else {
-            // Update ONLY lottieUrl field for this lesson
             final plan = task.lesson!;
-            await firestore
-                .collection('lesson_plans_v2')
-                .doc(plan.id)
-                .update({
+            await firestore.collection('lesson_plans_v2').doc(plan.id).update({
               'lottieUrl': task.generatedUrl,
             });
           }
@@ -380,9 +373,13 @@ class _BatchLottieUrlScreenState extends State<BatchLottieUrlScreen> {
                               Icons.link_rounded,
                               color: accentColor,
                             ),
-                            suffixIcon: _urlController.text.isNotEmpty && !_isRunning
+                            suffixIcon:
+                                _urlController.text.isNotEmpty && !_isRunning
                                 ? IconButton(
-                                    icon: const Icon(Icons.clear_rounded, size: 18),
+                                    icon: const Icon(
+                                      Icons.clear_rounded,
+                                      size: 18,
+                                    ),
                                     onPressed: () {
                                       _urlController.clear();
                                       setState(() {});
@@ -394,17 +391,23 @@ class _BatchLottieUrlScreenState extends State<BatchLottieUrlScreen> {
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(16),
                               borderSide: BorderSide(
-                                color: theme.dividerColor.withValues(alpha: 0.2),
+                                color: theme.dividerColor.withValues(
+                                  alpha: 0.2,
+                                ),
                               ),
                             ),
                             enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(16),
                               borderSide: BorderSide(
-                                color: theme.dividerColor.withValues(alpha: 0.2),
+                                color: theme.dividerColor.withValues(
+                                  alpha: 0.2,
+                                ),
                               ),
                             ),
                             focusedBorder: const OutlineInputBorder(
-                              borderRadius: BorderRadius.all(Radius.circular(16)),
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(16),
+                              ),
                               borderSide: BorderSide(
                                 color: accentColor,
                                 width: 1.5,
@@ -459,9 +462,13 @@ class _BatchLottieUrlScreenState extends State<BatchLottieUrlScreen> {
                               Icons.numbers_rounded,
                               color: accentColor,
                             ),
-                            suffixIcon: _endNumController.text.isNotEmpty && !_isRunning
+                            suffixIcon:
+                                _endNumController.text.isNotEmpty && !_isRunning
                                 ? IconButton(
-                                    icon: const Icon(Icons.clear_rounded, size: 18),
+                                    icon: const Icon(
+                                      Icons.clear_rounded,
+                                      size: 18,
+                                    ),
                                     onPressed: () {
                                       _endNumController.clear();
                                       setState(() {});
@@ -473,17 +480,23 @@ class _BatchLottieUrlScreenState extends State<BatchLottieUrlScreen> {
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(16),
                               borderSide: BorderSide(
-                                color: theme.dividerColor.withValues(alpha: 0.2),
+                                color: theme.dividerColor.withValues(
+                                  alpha: 0.2,
+                                ),
                               ),
                             ),
                             enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(16),
                               borderSide: BorderSide(
-                                color: theme.dividerColor.withValues(alpha: 0.2),
+                                color: theme.dividerColor.withValues(
+                                  alpha: 0.2,
+                                ),
                               ),
                             ),
                             focusedBorder: const OutlineInputBorder(
-                              borderRadius: BorderRadius.all(Radius.circular(16)),
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(16),
+                              ),
                               borderSide: BorderSide(
                                 color: accentColor,
                                 width: 1.5,
@@ -585,10 +598,7 @@ class _BatchLottieUrlScreenState extends State<BatchLottieUrlScreen> {
                 const SizedBox(height: 24),
                 const Text(
                   "Updated Items",
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 10),
                 ListView.separated(
@@ -612,10 +622,9 @@ class _BatchLottieUrlScreenState extends State<BatchLottieUrlScreen> {
                         dense: true,
                         leading: CircleAvatar(
                           radius: 14,
-                          backgroundColor: (item.isSuccess
-                                  ? Colors.green
-                                  : Colors.red)
-                              .withValues(alpha: 0.1),
+                          backgroundColor:
+                              (item.isSuccess ? Colors.green : Colors.red)
+                                  .withValues(alpha: 0.1),
                           child: Text(
                             '${item.counter}',
                             style: TextStyle(

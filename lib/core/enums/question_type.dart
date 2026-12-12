@@ -90,12 +90,16 @@ enum QuestionType {
     if (key == null || key.trim().isEmpty) return null;
 
     final trimmed = key.trim();
-    final normalized =
-        trimmed.toLowerCase().replaceAll('_', '').replaceAll(' ', '');
+    final normalized = trimmed
+        .toLowerCase()
+        .replaceAll('_', '')
+        .replaceAll(' ', '');
 
     for (final type in QuestionType.values) {
-      final typeKeyNorm =
-          type.typeKey.toLowerCase().replaceAll('_', '').replaceAll(' ', '');
+      final typeKeyNorm = type.typeKey
+          .toLowerCase()
+          .replaceAll('_', '')
+          .replaceAll(' ', '');
       final nameNorm = type.name.toLowerCase();
       if (normalized == typeKeyNorm || normalized == nameNorm) {
         return type;

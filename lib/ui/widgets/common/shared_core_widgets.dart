@@ -500,12 +500,18 @@ class ThaiDialogs {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Row(
           children: [
-            Icon(Icons.help_outline_rounded, color: confirmColor ?? AppTheme.primaryColor),
+            Icon(
+              Icons.help_outline_rounded,
+              color: confirmColor ?? AppTheme.primaryColor,
+            ),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
                 title,
-                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ],
@@ -515,20 +521,18 @@ class ThaiDialogs {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             contentWidget ??
-                Text(
-                  content,
-                  style: const TextStyle(fontSize: 14),
-                ),
+                Text(content, style: const TextStyle(fontSize: 14)),
             if (warningText != null && warningText.isNotEmpty) ...[
               const SizedBox(height: 12),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.red.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: Colors.red.withValues(alpha: 0.3),
-                  ),
+                  border: Border.all(color: Colors.red.withValues(alpha: 0.3)),
                 ),
                 child: Row(
                   children: [

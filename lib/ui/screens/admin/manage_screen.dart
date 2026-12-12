@@ -110,9 +110,7 @@ class ManageScreen extends StatelessWidget {
                     onTap: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(
-                          builder: (_) => const BackupScreen(),
-                        ),
+                        MaterialPageRoute(builder: (_) => const BackupScreen()),
                       );
                     },
                   ),

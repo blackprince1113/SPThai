@@ -84,8 +84,7 @@ class _VowelFillTakePageState extends State<VowelFillTakePage> {
                     height: 120,
                     iconSize: 60,
                   ),
-                if (widget.word.imageUrl.isNotEmpty)
-                  const SizedBox(height: 12),
+                if (widget.word.imageUrl.isNotEmpty) const SizedBox(height: 12),
                 Text(
                   widget.question,
                   textAlign: TextAlign.center,

@@ -321,4 +321,3 @@ class ThaiSearchBar extends StatelessWidget {
     );
   }
 }
-

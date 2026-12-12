@@ -153,20 +153,14 @@ class _FlashcardTakePageState extends State<FlashcardTakePage> {
             ),
             const SizedBox(height: 24),
             if (widget.word.imageUrl.isNotEmpty) ...[
-              ThaiIllustration(
-                source: widget.word.imageUrl,
-                height: 180,
-              ),
+              ThaiIllustration(source: widget.word.imageUrl, height: 180),
               const SizedBox(height: 24),
             ],
             Text(
               widget.word.thai,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: AppTheme.getResponsiveFontSize(
-                  widget.word.thai,
-                  38,
-                ),
+                fontSize: AppTheme.getResponsiveFontSize(widget.word.thai, 38),
                 fontWeight: FontWeight.bold,
                 color:
                     Theme.of(context).textTheme.headlineLarge?.color ??

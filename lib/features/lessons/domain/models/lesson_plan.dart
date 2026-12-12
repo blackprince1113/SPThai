@@ -51,7 +51,9 @@ class LessonPlan {
       category: map['category'] ?? '',
       categoryEmoji: map['categoryEmoji'] ?? '🎯',
       categoryLottieUrl: map['categoryLottieUrl'] as String?,
-      categoryBackgroundImageUrl: map['categoryBackgroundImageUrl'] as String? ?? map['categoryBgUrl'] as String?,
+      categoryBackgroundImageUrl:
+          map['categoryBackgroundImageUrl'] as String? ??
+          map['categoryBgUrl'] as String?,
       emoji: map['emoji'] ?? '📚',
       lottieUrl: map['lottieUrl'] as String?,
       steps: (map['steps'] as List? ?? [])

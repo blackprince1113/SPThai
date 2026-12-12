@@ -92,7 +92,9 @@ class _ManageLessonsScreenState extends State<ManageLessonsScreen> {
 
   List<String> _filterCategories(Iterable<String> categories) {
     final query = _searchQuery.toLowerCase();
-    return categories.where((category) => category.toLowerCase().contains(query)).toList();
+    return categories
+        .where((category) => category.toLowerCase().contains(query))
+        .toList();
   }
 
   @override

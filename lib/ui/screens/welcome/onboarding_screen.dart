@@ -26,9 +26,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     if (mounted) {
       Navigator.of(context).push(
         MaterialPageRoute(
-          builder: (_) => OnboardingQuestionnaireScreen(
-            onComplete: widget.onComplete,
-          ),
+          builder: (_) =>
+              OnboardingQuestionnaireScreen(onComplete: widget.onComplete),
         ),
       );
     }
@@ -56,7 +55,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 12.0),
           child: Column(
             children: [
-              // Top Bar: Language Selector
               Align(
                 alignment: Alignment.centerRight,
                 child: DropdownButtonHideUnderline(
@@ -90,7 +88,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
               const SizedBox(height: 12),
 
-              // Main Mascot Animation
               Expanded(
                 child: Center(
                   child: Lottie.asset(
@@ -120,7 +117,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
               const SizedBox(height: 24),
 
-              // Title: Super Thai
               Text(
                 "Super Thai",
                 style: TextStyle(
@@ -140,7 +136,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
               const SizedBox(height: 8),
 
-              // Subtitle
               Text(
                 "Learn Thai. Speak with Confidence.",
                 textAlign: TextAlign.center,
@@ -153,7 +148,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
               const SizedBox(height: 36),
 
-              // Action Button: Let's get started!
               Container(
                 width: double.infinity,
                 height: 56,
@@ -165,7 +159,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       primaryOrange.withRed(
                         (primaryOrange.r * 255).clamp(0, 255).toInt() + 15 > 255
                             ? 255
-                            : (primaryOrange.r * 255).clamp(0, 255).toInt() + 15,
+                            : (primaryOrange.r * 255).clamp(0, 255).toInt() +
+                                  15,
                       ),
                     ],
                     begin: Alignment.topCenter,
@@ -201,7 +196,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
               if (AuthService.instance.currentUser == null) ...[
                 const SizedBox(height: 16),
-                // Bottom secondary text: Already have an account? Log in now.
+
                 RichText(
                   text: TextSpan(
                     children: [

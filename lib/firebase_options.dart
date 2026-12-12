@@ -50,7 +50,8 @@ class DefaultFirebaseOptions {
     messagingSenderId: '701994356841',
     projectId: 'superthai-72184',
     storageBucket: 'superthai-72184.firebasestorage.app',
-    iosClientId: '701994356841-gvcqp264givdapq3q47q2qkit9u8etkv.apps.googleusercontent.com',
+    iosClientId:
+        '701994356841-gvcqp264givdapq3q47q2qkit9u8etkv.apps.googleusercontent.com',
     iosBundleId: 'com.krisada.superthai',
   );
 }

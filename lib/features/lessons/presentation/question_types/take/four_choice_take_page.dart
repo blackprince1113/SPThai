@@ -72,10 +72,7 @@ class _FourChoiceTakePageState extends State<FourChoiceTakePage> {
                   padding: const EdgeInsets.only(bottom: 24),
                 ),
                 if (widget.word.imageUrl.isNotEmpty) ...[
-                  ThaiIllustration(
-                    source: widget.word.imageUrl,
-                    height: 120,
-                  ),
+                  ThaiIllustration(source: widget.word.imageUrl, height: 120),
                   const SizedBox(height: 16),
                 ],
                 Text(
@@ -88,9 +85,7 @@ class _FourChoiceTakePageState extends State<FourChoiceTakePage> {
                     ),
                     fontWeight: FontWeight.bold,
                     color:
-                        Theme.of(
-                          context,
-                        ).textTheme.headlineLarge?.color ??
+                        Theme.of(context).textTheme.headlineLarge?.color ??
                         AppTheme.textColor,
                   ),
                 ),

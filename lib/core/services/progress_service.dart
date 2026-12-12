@@ -306,8 +306,7 @@ class ProgressService extends ChangeNotifier {
         }),
       ]);
       final doc = results[0] as DocumentSnapshot<Map<String, dynamic>>;
-      final storedProgress =
-          results[1] as Map<String, Map<String, dynamic>>;
+      final storedProgress = results[1] as Map<String, Map<String, dynamic>>;
 
       final mergedStepIds = <String, Set<String>>{};
       final mergedLastStepIds = <String, String>{};

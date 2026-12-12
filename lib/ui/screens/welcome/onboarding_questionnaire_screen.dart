@@ -5,7 +5,8 @@ import 'package:superthai/core/services/notification_service.dart';
 import 'package:superthai/ui/screens/auth/login_screen.dart';
 import 'package:superthai/ui/screens/navigation/main_container.dart';
 import 'package:superthai/ui/theme/app_theme.dart';
-import 'package:superthai/ui/widgets/common/google_logo_widget.dart';
+import 'package:superthai/ui/screens/welcome/widgets/onboarding_completion_step.dart';
+import 'package:superthai/ui/screens/welcome/widgets/onboarding_option_card.dart';
 
 class OnboardingQuestionnaireScreen extends StatefulWidget {
   final VoidCallback? onComplete;
@@ -21,30 +22,23 @@ class _OnboardingQuestionnaireScreenState
     extends State<OnboardingQuestionnaireScreen> {
   int _currentStep = 1;
 
-  // Step 2 Data
   String? _selectedLevel;
 
-  // Step 3 Data
   final Set<String> _canDoSkills = {};
   String? _canReadAlphabet;
   String? _tonesUnderstanding;
 
-  // Step 4 Data
   String? _mainReason;
 
-  // Step 5 Data
   final Set<String> _skillsToImprove = {};
 
-  // Step 6 Data
   String? _dailyTime;
   String? _studyFrequency;
 
-  // Step 7 Data (Reminder)
-  int _reminderHour = 18; // Default 6:00 PM
+  int _reminderHour = 18;
   int _reminderMinute = 0;
   bool _isCustomTime = false;
 
-  // Mark onboarding completed in SharedPreferences (no questionnaire data stored)
   Future<void> _saveQuestionnaireData() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('has_seen_onboarding', true);
@@ -55,9 +49,7 @@ class _OnboardingQuestionnaireScreenState
     if (widget.onComplete != null) widget.onComplete!();
     if (mounted) {
       Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(
-          builder: (_) => const MainContainer(initialIndex: 3),
-        ),
+        MaterialPageRoute(builder: (_) => const MainContainer(initialIndex: 3)),
         (route) => false,
       );
     }
@@ -159,10 +151,11 @@ class _OnboardingQuestionnaireScreenState
         body: SafeArea(
           child: Column(
             children: [
-              // Top Bar with progress
               Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16.0,
+                  vertical: 12.0,
+                ),
                 child: Column(
                   children: [
                     Center(
@@ -191,7 +184,6 @@ class _OnboardingQuestionnaireScreenState
                 ),
               ),
 
-              // Step Content
               Expanded(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(24.0),
@@ -199,7 +191,6 @@ class _OnboardingQuestionnaireScreenState
                 ),
               ),
 
-              // Bottom Action Bar (Continue Button for steps 1-6)
               if (_currentStep < 7)
                 Container(
                   padding: const EdgeInsets.all(24.0),
@@ -220,8 +211,9 @@ class _OnboardingQuestionnaireScreenState
                       onPressed: _isContinueEnabled() ? _nextStep : null,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: primaryColor,
-                        disabledBackgroundColor:
-                            primaryColor.withValues(alpha: 0.35),
+                        disabledBackgroundColor: primaryColor.withValues(
+                          alpha: 0.35,
+                        ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
                         ),
@@ -287,9 +279,6 @@ class _OnboardingQuestionnaireScreenState
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // STEP 1: Welcome to Super Thai!
-  // ---------------------------------------------------------------------------
   Widget _buildStep1() {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Column(
@@ -362,9 +351,6 @@ class _OnboardingQuestionnaireScreenState
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // STEP 2: What's Your Current Thai Level?
-  // ---------------------------------------------------------------------------
   Widget _buildStep2() {
     final levels = [
       {
@@ -486,8 +472,11 @@ class _OnboardingQuestionnaireScreenState
                 ],
               ),
             ),
-            const Icon(Icons.arrow_forward_ios_rounded,
-                color: Colors.red, size: 16),
+            const Icon(
+              Icons.arrow_forward_ios_rounded,
+              color: Colors.red,
+              size: 16,
+            ),
           ],
         ),
       ),
@@ -629,15 +618,15 @@ class _OnboardingQuestionnaireScreenState
                             color: isSelected
                                 ? AppTheme.primaryColor.withValues(alpha: 0.08)
                                 : (isDark
-                                    ? const Color(0xFF292929)
-                                    : Colors.grey[50]),
+                                      ? const Color(0xFF292929)
+                                      : Colors.grey[50]),
                             borderRadius: BorderRadius.circular(14),
                             border: Border.all(
                               color: isSelected
                                   ? AppTheme.primaryColor
                                   : (isDark
-                                      ? Colors.grey[700]!
-                                      : Colors.grey[300]!),
+                                        ? Colors.grey[700]!
+                                        : Colors.grey[300]!),
                               width: isSelected ? 2 : 1,
                             ),
                           ),
@@ -679,14 +668,19 @@ class _OnboardingQuestionnaireScreenState
                                   ...bullets.map(
                                     (bullet) => Padding(
                                       padding: const EdgeInsets.only(
-                                          bottom: 4, left: 4),
+                                        bottom: 4,
+                                        left: 4,
+                                      ),
                                       child: Row(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
-                                          const Text("• ",
-                                              style: TextStyle(
-                                                  fontWeight: FontWeight.bold)),
+                                          const Text(
+                                            "• ",
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
                                           Expanded(
                                             child: Text(
                                               bullet,
@@ -743,9 +737,6 @@ class _OnboardingQuestionnaireScreenState
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // STEP 3: What Can You Do in Thai?
-  // ---------------------------------------------------------------------------
   Widget _buildStep3() {
     final canDoList = [
       "I can speak Thai.",
@@ -850,9 +841,6 @@ class _OnboardingQuestionnaireScreenState
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // STEP 4: Why Are You Learning Thai?
-  // ---------------------------------------------------------------------------
   Widget _buildStep4() {
     final reasons = [
       "Travel in Thailand.",
@@ -905,9 +893,6 @@ class _OnboardingQuestionnaireScreenState
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // STEP 5: What Would You Like to Improve?
-  // ---------------------------------------------------------------------------
   Widget _buildStep5() {
     final skills = [
       "Speaking",
@@ -960,9 +945,6 @@ class _OnboardingQuestionnaireScreenState
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // STEP 6: Your Learning Preferences
-  // ---------------------------------------------------------------------------
   Widget _buildStep6() {
     final timeList = [
       "5–10 minutes a day",
@@ -1036,9 +1018,6 @@ class _OnboardingQuestionnaireScreenState
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // STEP 7: Daily Study Reminder (NEW STEP!)
-  // ---------------------------------------------------------------------------
   Widget _buildStep7Reminder() {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final primaryOrange = AppTheme.primaryColor;
@@ -1075,12 +1054,13 @@ class _OnboardingQuestionnaireScreenState
         ),
         const SizedBox(height: 24),
 
-        // Preset Time Cards
         ...presetTimes.map((item) {
           final hour = item['hour'] as int;
           final minute = item['minute'] as int;
           final isSelected =
-              !_isCustomTime && _reminderHour == hour && _reminderMinute == minute;
+              !_isCustomTime &&
+              _reminderHour == hour &&
+              _reminderMinute == minute;
 
           return _buildSingleSelectCard(
             title: item['title'] as String,
@@ -1095,7 +1075,6 @@ class _OnboardingQuestionnaireScreenState
           );
         }),
 
-        // Custom Time Picker Button
         _buildSingleSelectCard(
           title: _isCustomTime
               ? "Custom Time ($formattedTime)"
@@ -1105,8 +1084,10 @@ class _OnboardingQuestionnaireScreenState
           onTap: () async {
             final TimeOfDay? picked = await showTimePicker(
               context: context,
-              initialTime:
-                  TimeOfDay(hour: _reminderHour, minute: _reminderMinute),
+              initialTime: TimeOfDay(
+                hour: _reminderHour,
+                minute: _reminderMinute,
+              ),
             );
             if (picked != null) {
               setState(() {
@@ -1120,7 +1101,6 @@ class _OnboardingQuestionnaireScreenState
 
         const SizedBox(height: 32),
 
-        // Primary Action: Enable Daily Reminder
         SizedBox(
           width: double.infinity,
           height: 56,
@@ -1143,8 +1123,10 @@ class _OnboardingQuestionnaireScreenState
               ),
               elevation: 4,
             ),
-            icon: const Icon(Icons.notifications_active_rounded,
-                color: Colors.white),
+            icon: const Icon(
+              Icons.notifications_active_rounded,
+              color: Colors.white,
+            ),
             label: Text(
               "Set Daily Reminder ($formattedTime)",
               style: const TextStyle(
@@ -1158,7 +1140,6 @@ class _OnboardingQuestionnaireScreenState
 
         const SizedBox(height: 12),
 
-        // Secondary Action: Skip / Not Now
         Center(
           child: TextButton(
             onPressed: () async {
@@ -1186,306 +1167,27 @@ class _OnboardingQuestionnaireScreenState
     return "$formattedHour:$formattedMinute $period";
   }
 
-  // ---------------------------------------------------------------------------
-  // STEP 8: You're Almost Ready! (Final Step)
-  // ---------------------------------------------------------------------------
   Widget _buildStep8Final() {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final primaryOrange = AppTheme.primaryColor;
-    final user = AuthService.instance.currentUser;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        const SizedBox(height: 12),
-        const Text("🎉", style: TextStyle(fontSize: 64)),
-        const SizedBox(height: 12),
-        const Text(
-          "You're Almost Ready!",
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          "Your Thai Learning Journey Starts Here!",
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-            color: const Color(0xFFFFB300),
-          ),
-        ),
-        const SizedBox(height: 24),
-        Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF242424) : Colors.white,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: isDark ? Colors.grey[800]! : Colors.grey[200]!,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.04),
-                blurRadius: 10,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-          child: Column(
-            children: [
-              Text(
-                "Thank you for answering these questions.",
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                  color: isDark ? Colors.grey[200] : Colors.grey[800],
-                ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                "We're ready to help you build your Thai language skills with lessons designed around your current level, personal goals, and learning preferences.",
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 14,
-                  height: 1.5,
-                  color: isDark ? Colors.grey[300] : Colors.grey[700],
-                ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                "Learn at your own pace, practice every day, and enjoy discovering the Thai language.",
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 14,
-                  height: 1.5,
-                  color: isDark ? Colors.grey[300] : Colors.grey[700],
-                ),
-              ),
-              if (user == null) ...[
-                const SizedBox(height: 16),
-                const Text(
-                  "Create your account to save your progress and start learning!",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFFFFB300),
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ),
-        const SizedBox(height: 32),
-
-        if (user != null) ...[
-          SizedBox(
-            width: double.infinity,
-            height: 56,
-            child: ElevatedButton.icon(
-              onPressed: _handleLoggedInUserFinish,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: primaryOrange,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                elevation: 4,
-              ),
-              icon: const Icon(Icons.person_rounded, color: Colors.white),
-              label: const Text(
-                "Go to Profile",
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
-              ),
-            ),
-          ),
-        ] else ...[
-          // Action 1: Continue with Google
-          SizedBox(
-            width: double.infinity,
-            height: 56,
-            child: OutlinedButton(
-              onPressed: _finishAndGoogle,
-              style: OutlinedButton.styleFrom(
-                backgroundColor:
-                    isDark ? const Color(0xFF2C2C2C) : Colors.white,
-                side: BorderSide(
-                  color: isDark ? Colors.grey[700]! : Colors.grey[300]!,
-                  width: 1.5,
-                ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                elevation: 1,
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const GoogleLogoWidget(size: 22),
-                  const SizedBox(width: 12),
-                  Text(
-                    "Continue with Google",
-                    style: TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.bold,
-                      color: isDark ? Colors.white : const Color(0xFF333333),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-
-          const SizedBox(height: 12),
-
-          // Action 2: Sign up with Email
-          SizedBox(
-            width: double.infinity,
-            height: 56,
-            child: ElevatedButton.icon(
-              onPressed: _finishAndSignup,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: primaryOrange,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                elevation: 4,
-              ),
-              icon: const Icon(Icons.email_outlined, color: Colors.white),
-              label: const Text(
-                "Sign up with Email",
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
-              ),
-            ),
-          ),
-
-          const SizedBox(height: 16),
-
-          // Action 3: Already have an account? Log In
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                "Already have an account? ",
-                style: TextStyle(
-                  fontSize: 14,
-                  color: isDark ? Colors.grey[400] : Colors.grey[600],
-                ),
-              ),
-              GestureDetector(
-                onTap: _finishAndLogin,
-                child: const Text(
-                  "Log In",
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFFFFB300),
-                  ),
-                ),
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 24),
-          Text(
-            "By creating an account, you agree to our Terms of Service and Privacy Policy.",
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 12,
-              color: isDark ? Colors.grey[500] : Colors.grey[500],
-            ),
-          ),
-        ],
-        const SizedBox(height: 16),
-      ],
+    return OnboardingCompletionStep(
+      isLoggedIn: AuthService.instance.currentUser != null,
+      onLoggedInFinish: _handleLoggedInUserFinish,
+      onGoogle: _finishAndGoogle,
+      onSignup: _finishAndSignup,
+      onLogin: _finishAndLogin,
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // Card UI Components
-  // ---------------------------------------------------------------------------
   Widget _buildSingleSelectCard({
     required String title,
     String? subtitle,
     required bool isSelected,
     required VoidCallback onTap,
   }) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final primaryColor = AppTheme.primaryColor;
-
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(
-        color: isSelected
-            ? primaryColor.withValues(alpha: 0.08)
-            : (isDark ? const Color(0xFF242424) : Colors.white),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: isSelected
-              ? primaryColor
-              : (isDark ? Colors.grey[800]! : Colors.grey[300]!),
-          width: isSelected ? 2 : 1,
-        ),
-      ),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight:
-                            isSelected ? FontWeight.bold : FontWeight.w600,
-                        color: isSelected
-                            ? primaryColor
-                            : (isDark ? Colors.grey[200] : Colors.grey[900]),
-                      ),
-                    ),
-                    if (subtitle != null && subtitle.isNotEmpty) ...[
-                      const SizedBox(height: 4),
-                      Text(
-                        subtitle,
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: isDark ? Colors.grey[400] : Colors.grey[600],
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              const SizedBox(width: 12),
-              Container(
-                width: 22,
-                height: 22,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: isSelected ? primaryColor : Colors.grey,
-                    width: isSelected ? 6 : 2,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+    return OnboardingSingleSelectCard(
+      title: title,
+      subtitle: subtitle,
+      isSelected: isSelected,
+      onTap: onTap,
     );
   }
 
@@ -1494,53 +1196,10 @@ class _OnboardingQuestionnaireScreenState
     required bool isSelected,
     required VoidCallback onTap,
   }) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final primaryColor = AppTheme.primaryColor;
-
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      decoration: BoxDecoration(
-        color: isSelected
-            ? primaryColor.withValues(alpha: 0.08)
-            : (isDark ? const Color(0xFF242424) : Colors.white),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: isSelected
-              ? primaryColor
-              : (isDark ? Colors.grey[800]! : Colors.grey[300]!),
-          width: isSelected ? 2 : 1,
-        ),
-      ),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          child: Row(
-            children: [
-              Icon(
-                isSelected
-                    ? Icons.check_box_rounded
-                    : Icons.check_box_outline_blank_rounded,
-                color: isSelected ? primaryColor : Colors.grey,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  title,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                    color: isSelected
-                        ? primaryColor
-                        : (isDark ? Colors.grey[200] : Colors.grey[900]),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+    return OnboardingMultiSelectCard(
+      title: title,
+      isSelected: isSelected,
+      onTap: onTap,
     );
   }
 }

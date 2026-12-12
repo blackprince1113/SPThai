@@ -118,9 +118,9 @@ class _ImportOnlineImageScreenState extends State<ImportOnlineImageScreen> {
     } catch (e) {
       if (mounted) {
         setState(() => _isLoadingItems = false);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error loading data: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Error loading data: $e')));
       }
     }
   }
@@ -137,7 +137,11 @@ class _ImportOnlineImageScreenState extends State<ImportOnlineImageScreen> {
     return null;
   }
 
-  String _generateImageUrl(String inputUrl, int index, {required int? endNumber}) {
+  String _generateImageUrl(
+    String inputUrl,
+    int index, {
+    required int? endNumber,
+  }) {
     if (endNumber == null) return '';
 
     final trimmed = inputUrl.trim();
@@ -217,7 +221,9 @@ class _ImportOnlineImageScreenState extends State<ImportOnlineImageScreen> {
     final buffer = StringBuffer();
     buffer.writeln('${_selectedCategory!}\t');
     for (var item in _targetItems) {
-      buffer.writeln('${item.index}.${item.displayText}\t${item.typeDisplayName}');
+      buffer.writeln(
+        '${item.index}.${item.displayText}\t${item.typeDisplayName}',
+      );
     }
 
     final content = buffer.toString();
@@ -265,9 +271,7 @@ class _ImportOnlineImageScreenState extends State<ImportOnlineImageScreen> {
     final inputUrl = _linkController.text.trim();
     if (inputUrl.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please enter the image link'),
-        ),
+        const SnackBar(content: Text('Please enter the image link')),
       );
       return;
     }
@@ -287,9 +291,7 @@ class _ImportOnlineImageScreenState extends State<ImportOnlineImageScreen> {
     final endNumText = _endNumController.text.trim();
     if (endNumText.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please enter the end number'),
-        ),
+        const SnackBar(content: Text('Please enter the end number')),
       );
       return;
     }
@@ -297,9 +299,7 @@ class _ImportOnlineImageScreenState extends State<ImportOnlineImageScreen> {
     final int? endNumber = int.tryParse(endNumText);
     if (endNumber == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please enter a valid end number'),
-        ),
+        const SnackBar(content: Text('Please enter a valid end number')),
       );
       return;
     }
@@ -318,7 +318,9 @@ class _ImportOnlineImageScreenState extends State<ImportOnlineImageScreen> {
     if (_targetItems.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('No flashcard, vowel fill, or info note items found in this category'),
+          content: Text(
+            'No flashcard, vowel fill, or info note items found in this category',
+          ),
         ),
       );
       return;
@@ -438,10 +440,7 @@ class _ImportOnlineImageScreenState extends State<ImportOnlineImageScreen> {
           _isImporting = false;
         });
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error: $e'),
-            backgroundColor: Colors.red,
-          ),
+          SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
         );
       }
     }
@@ -494,9 +493,7 @@ class _ImportOnlineImageScreenState extends State<ImportOnlineImageScreen> {
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
-                            _selectedCategory != null
-                                ? _selectedEmoji
-                                : '📚',
+                            _selectedCategory != null ? _selectedEmoji : '📚',
                             style: const TextStyle(fontSize: 24),
                           ),
                         ),
@@ -573,7 +570,10 @@ class _ImportOnlineImageScreenState extends State<ImportOnlineImageScreen> {
                             ),
                             suffixIcon: _linkController.text.isNotEmpty
                                 ? IconButton(
-                                    icon: const Icon(Icons.clear_rounded, size: 18),
+                                    icon: const Icon(
+                                      Icons.clear_rounded,
+                                      size: 18,
+                                    ),
                                     onPressed: () {
                                       _linkController.clear();
                                       setState(() {});
@@ -585,13 +585,17 @@ class _ImportOnlineImageScreenState extends State<ImportOnlineImageScreen> {
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(16),
                               borderSide: BorderSide(
-                                color: theme.dividerColor.withValues(alpha: 0.2),
+                                color: theme.dividerColor.withValues(
+                                  alpha: 0.2,
+                                ),
                               ),
                             ),
                             enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(16),
                               borderSide: BorderSide(
-                                color: theme.dividerColor.withValues(alpha: 0.2),
+                                color: theme.dividerColor.withValues(
+                                  alpha: 0.2,
+                                ),
                               ),
                             ),
                             focusedBorder: OutlineInputBorder(
@@ -636,7 +640,7 @@ class _ImportOnlineImageScreenState extends State<ImportOnlineImageScreen> {
                           controller: _endNumController,
                           keyboardType: TextInputType.number,
                           inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly
+                            FilteringTextInputFormatter.digitsOnly,
                           ],
                           onChanged: (_) => setState(() {}),
                           decoration: InputDecoration(
@@ -651,7 +655,10 @@ class _ImportOnlineImageScreenState extends State<ImportOnlineImageScreen> {
                             ),
                             suffixIcon: _endNumController.text.isNotEmpty
                                 ? IconButton(
-                                    icon: const Icon(Icons.clear_rounded, size: 18),
+                                    icon: const Icon(
+                                      Icons.clear_rounded,
+                                      size: 18,
+                                    ),
                                     onPressed: () {
                                       _endNumController.clear();
                                       setState(() {});
@@ -663,13 +670,17 @@ class _ImportOnlineImageScreenState extends State<ImportOnlineImageScreen> {
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(16),
                               borderSide: BorderSide(
-                                color: theme.dividerColor.withValues(alpha: 0.2),
+                                color: theme.dividerColor.withValues(
+                                  alpha: 0.2,
+                                ),
                               ),
                             ),
                             enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(16),
                               borderSide: BorderSide(
-                                color: theme.dividerColor.withValues(alpha: 0.2),
+                                color: theme.dividerColor.withValues(
+                                  alpha: 0.2,
+                                ),
                               ),
                             ),
                             focusedBorder: OutlineInputBorder(
@@ -746,10 +757,7 @@ class _ImportOnlineImageScreenState extends State<ImportOnlineImageScreen> {
                   icon: const Icon(Icons.cloud_upload_rounded),
                   label: const Text(
                     "Import",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: primaryColor,
@@ -780,10 +788,7 @@ class _ImportOnlineImageScreenState extends State<ImportOnlineImageScreen> {
                     const SizedBox(width: 8),
                     Text(
                       "flashcard, vowel fill, info note",
-                      style: TextStyle(
-                        fontSize: 10,
-                        color: theme.hintColor,
-                      ),
+                      style: TextStyle(fontSize: 10, color: theme.hintColor),
                     ),
                   ],
                 ),
@@ -818,9 +823,13 @@ class _ImportOnlineImageScreenState extends State<ImportOnlineImageScreen> {
                       final int? endNumber = int.tryParse(endNumText);
                       final int? startNumber = _extractStartNumber(inputUrl);
 
-                      final generatedUrl = (inputUrl.isNotEmpty && endNumber != null)
-                          ? _generateImageUrl(inputUrl, item.index,
-                              endNumber: endNumber)
+                      final generatedUrl =
+                          (inputUrl.isNotEmpty && endNumber != null)
+                          ? _generateImageUrl(
+                              inputUrl,
+                              item.index,
+                              endNumber: endNumber,
+                            )
                           : item.step.imageUrl;
 
                       final bool isInvalidLink =
@@ -828,10 +837,12 @@ class _ImportOnlineImageScreenState extends State<ImportOnlineImageScreen> {
                       final bool isMissingEndNumber = endNumText.isEmpty;
                       final bool isInvalidEndNumber =
                           endNumText.isNotEmpty && endNumber == null;
-                      final bool isEndNumberSmaller = endNumber != null &&
+                      final bool isEndNumberSmaller =
+                          endNumber != null &&
                           startNumber != null &&
                           endNumber < startNumber;
-                      final bool isExceedingEndNumber = endNumber != null &&
+                      final bool isExceedingEndNumber =
+                          endNumber != null &&
                           startNumber != null &&
                           (startNumber + item.index - 1) > endNumber;
 
@@ -891,16 +902,21 @@ class _ImportOnlineImageScreenState extends State<ImportOnlineImageScreen> {
                                             vertical: 2,
                                           ),
                                           decoration: BoxDecoration(
-                                            color: _getTypeColor(item.step.questionType)
-                                                .withValues(alpha: 0.15),
-                                            borderRadius: BorderRadius.circular(6),
+                                            color: _getTypeColor(
+                                              item.step.questionType,
+                                            ).withValues(alpha: 0.15),
+                                            borderRadius: BorderRadius.circular(
+                                              6,
+                                            ),
                                           ),
                                           child: Text(
                                             item.typeDisplayName,
                                             style: TextStyle(
                                               fontSize: 11,
                                               fontWeight: FontWeight.w600,
-                                              color: _getTypeColor(item.step.questionType),
+                                              color: _getTypeColor(
+                                                item.step.questionType,
+                                              ),
                                             ),
                                           ),
                                         ),
@@ -917,7 +933,8 @@ class _ImportOnlineImageScreenState extends State<ImportOnlineImageScreen> {
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                       ),
-                                    ] else if (isMissingEndNumber && inputUrl.isNotEmpty) ...[
+                                    ] else if (isMissingEndNumber &&
+                                        inputUrl.isNotEmpty) ...[
                                       const SizedBox(height: 4),
                                       const Text(
                                         'Please enter an end number',
@@ -956,7 +973,9 @@ class _ImportOnlineImageScreenState extends State<ImportOnlineImageScreen> {
                                         'Skipped (exceeds end number $endNumber)',
                                         style: TextStyle(
                                           fontSize: 11,
-                                          color: theme.hintColor.withValues(alpha: 0.7),
+                                          color: theme.hintColor.withValues(
+                                            alpha: 0.7,
+                                          ),
                                           fontStyle: FontStyle.italic,
                                         ),
                                         maxLines: 1,

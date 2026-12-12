@@ -87,7 +87,9 @@ class FirestoreLessonRepository implements LessonRepository {
       category: metadata['category'] as String? ?? '',
       categoryEmoji: metadata['categoryEmoji'] as String? ?? '📚',
       categoryLottieUrl: metadata['categoryLottieUrl'] as String?,
-      categoryBackgroundImageUrl: metadata['categoryBackgroundImageUrl'] as String? ?? metadata['categoryBgUrl'] as String?,
+      categoryBackgroundImageUrl:
+          metadata['categoryBackgroundImageUrl'] as String? ??
+          metadata['categoryBgUrl'] as String?,
       emoji: metadata['emoji'] as String? ?? '📝',
       lottieUrl: metadata['lottieUrl'] as String?,
       steps: steps,
@@ -111,10 +113,7 @@ class FirestoreLessonRepository implements LessonRepository {
     } else if (stepCount > 0) {
       steps = List.generate(
         stepCount,
-        (i) => LessonStepData(
-          id: 'placeholder_$i',
-          type: 'flashcard',
-        ),
+        (i) => LessonStepData(id: 'placeholder_$i', type: 'flashcard'),
       );
     }
 
@@ -124,7 +123,9 @@ class FirestoreLessonRepository implements LessonRepository {
       category: metadata['category'] as String? ?? '',
       categoryEmoji: metadata['categoryEmoji'] as String? ?? '📚',
       categoryLottieUrl: metadata['categoryLottieUrl'] as String?,
-      categoryBackgroundImageUrl: metadata['categoryBackgroundImageUrl'] as String? ?? metadata['categoryBgUrl'] as String?,
+      categoryBackgroundImageUrl:
+          metadata['categoryBackgroundImageUrl'] as String? ??
+          metadata['categoryBgUrl'] as String?,
       emoji: metadata['emoji'] as String? ?? '📝',
       lottieUrl: metadata['lottieUrl'] as String?,
       steps: steps,
@@ -192,7 +193,6 @@ class FirestoreLessonRepository implements LessonRepository {
       }
       await batch.commit();
     }
-
   }
 
   bool _sameStepData(Map<String, dynamic> existing, Map<String, dynamic> next) {
@@ -358,7 +358,6 @@ class FirestoreLessonRepository implements LessonRepository {
 
       final operations = <void Function(WriteBatch)>[];
 
-      // Compare main document data
       if (!_sameFirestoreDataMap(sourcePlanData, targetPlanData)) {
         operations.add(
           (batch) => batch.set(targetPlansRef.doc(planId), sourcePlanData),
@@ -368,7 +367,6 @@ class FirestoreLessonRepository implements LessonRepository {
         skippedCount++;
       }
 
-      // Check steps subcollection
       final sourceStepsRef = sourcePlanDoc.reference.collection('steps');
       final targetStepsRef = targetPlansRef.doc(planId).collection('steps');
 
@@ -380,7 +378,6 @@ class FirestoreLessonRepository implements LessonRepository {
       };
       final sourceStepIds = sourceStepsSnapshot.docs.map((d) => d.id).toSet();
 
-      // Check source steps vs target steps
       for (final sourceStepDoc in sourceStepsSnapshot.docs) {
         final stepId = sourceStepDoc.id;
         final sourceStepData = sourceStepDoc.data();
@@ -397,7 +394,6 @@ class FirestoreLessonRepository implements LessonRepository {
         }
       }
 
-      // Check deleted steps in target
       for (final targetStepDoc in targetStepsSnapshot.docs) {
         if (!sourceStepIds.contains(targetStepDoc.id)) {
           operations.add((batch) => batch.delete(targetStepDoc.reference));
@@ -405,7 +401,6 @@ class FirestoreLessonRepository implements LessonRepository {
         }
       }
 
-      // Commit operations in batches
       for (var start = 0; start < operations.length; start += _batchLimit) {
         final batch = _db.batch();
         final end = (start + _batchLimit).clamp(0, operations.length).toInt();
@@ -416,12 +411,12 @@ class FirestoreLessonRepository implements LessonRepository {
       }
     }
 
-    // Prune target plans that no longer exist in source
     onProgress?.call(0.92, 'Checking and pruning deleted lesson plans...');
     for (final targetPlanDoc in targetDocs) {
       if (!sourcePlanIds.contains(targetPlanDoc.id)) {
-        final targetStepsSnapshot =
-            await targetPlanDoc.reference.collection('steps').get();
+        final targetStepsSnapshot = await targetPlanDoc.reference
+            .collection('steps')
+            .get();
         final operations = <void Function(WriteBatch)>[];
         for (final stepDoc in targetStepsSnapshot.docs) {
           operations.add((batch) => batch.delete(stepDoc.reference));
@@ -498,7 +493,6 @@ class FirestoreLessonRepository implements LessonRepository {
 
       final operations = <void Function(WriteBatch)>[];
 
-      // Compare main document data
       if (!_sameFirestoreDataMap(sourcePlanData, targetPlanData)) {
         operations.add(
           (batch) => batch.set(targetPlansRef.doc(planId), sourcePlanData),
@@ -508,7 +502,6 @@ class FirestoreLessonRepository implements LessonRepository {
         skippedCount++;
       }
 
-      // Check steps subcollection
       final sourceStepsRef = sourcePlanDoc.reference.collection('steps');
       final targetStepsRef = targetPlansRef.doc(planId).collection('steps');
 
@@ -520,7 +513,6 @@ class FirestoreLessonRepository implements LessonRepository {
       };
       final sourceStepIds = sourceStepsSnapshot.docs.map((d) => d.id).toSet();
 
-      // Check source steps vs target steps
       for (final sourceStepDoc in sourceStepsSnapshot.docs) {
         final stepId = sourceStepDoc.id;
         final sourceStepData = sourceStepDoc.data();
@@ -537,7 +529,6 @@ class FirestoreLessonRepository implements LessonRepository {
         }
       }
 
-      // Check deleted steps in target
       for (final targetStepDoc in targetStepsSnapshot.docs) {
         if (!sourceStepIds.contains(targetStepDoc.id)) {
           operations.add((batch) => batch.delete(targetStepDoc.reference));
@@ -545,7 +536,6 @@ class FirestoreLessonRepository implements LessonRepository {
         }
       }
 
-      // Commit operations in batches
       for (var start = 0; start < operations.length; start += _batchLimit) {
         final batch = _db.batch();
         final end = (start + _batchLimit).clamp(0, operations.length).toInt();
@@ -556,12 +546,12 @@ class FirestoreLessonRepository implements LessonRepository {
       }
     }
 
-    // Prune target plans in lesson_plans_v2 that no longer exist in backup_lesson_plans
     onProgress?.call(0.46, 'Checking and pruning deleted lesson plans...');
     for (final targetPlanDoc in targetDocs) {
       if (!sourcePlanIds.contains(targetPlanDoc.id)) {
-        final targetStepsSnapshot =
-            await targetPlanDoc.reference.collection('steps').get();
+        final targetStepsSnapshot = await targetPlanDoc.reference
+            .collection('steps')
+            .get();
         final operations = <void Function(WriteBatch)>[];
         for (final stepDoc in targetStepsSnapshot.docs) {
           operations.add((batch) => batch.delete(stepDoc.reference));
@@ -602,10 +592,7 @@ class FirestoreLessonRepository implements LessonRepository {
     );
   }
 
-  bool _sameFirestoreDataMap(
-    Map<String, dynamic>? a,
-    Map<String, dynamic>? b,
-  ) {
+  bool _sameFirestoreDataMap(Map<String, dynamic>? a, Map<String, dynamic>? b) {
     if (a == null && b == null) return true;
     if (a == null || b == null) return false;
     if (a.length != b.length) return false;

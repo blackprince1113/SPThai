@@ -271,23 +271,25 @@ class DataService extends ChangeNotifier {
     String? bgUrl;
     for (final p in cachedPlans) {
       if (p.category.trim() == catName) {
-        if (p.categoryEmoji.isNotEmpty && p.categoryEmoji != '🎯' && emoji == null) {
+        if (p.categoryEmoji.isNotEmpty &&
+            p.categoryEmoji != '🎯' &&
+            emoji == null) {
           emoji = p.categoryEmoji;
         }
-        if (p.categoryLottieUrl != null && p.categoryLottieUrl!.trim().isNotEmpty && lottieUrl == null) {
+        if (p.categoryLottieUrl != null &&
+            p.categoryLottieUrl!.trim().isNotEmpty &&
+            lottieUrl == null) {
           lottieUrl = p.categoryLottieUrl!.trim();
         }
-        if (p.categoryBackgroundImageUrl != null && p.categoryBackgroundImageUrl!.trim().isNotEmpty && bgUrl == null) {
+        if (p.categoryBackgroundImageUrl != null &&
+            p.categoryBackgroundImageUrl!.trim().isNotEmpty &&
+            bgUrl == null) {
           bgUrl = p.categoryBackgroundImageUrl!.trim();
         }
         if (emoji != null && lottieUrl != null && bgUrl != null) break;
       }
     }
-    return {
-      'emoji': emoji,
-      'lottieUrl': lottieUrl,
-      'bgUrl': bgUrl,
-    };
+    return {'emoji': emoji, 'lottieUrl': lottieUrl, 'bgUrl': bgUrl};
   }
 
   Future<void> addLessonPlan(LessonPlan plan) async {
@@ -301,7 +303,6 @@ class DataService extends ChangeNotifier {
         : null;
     await _lessonRepository.save(plan, nextIndex: nextIndex);
 
-    // Propagate category metadata (categoryEmoji, categoryLottieUrl, categoryBackgroundImageUrl) to all lessons in the same category
     final categoryName = plan.category.trim();
     if (categoryName.isNotEmpty && cachedPlans != null) {
       final otherCategoryPlans = cachedPlans
@@ -311,7 +312,8 @@ class DataService extends ChangeNotifier {
         final needsUpdate =
             otherPlan.categoryEmoji != plan.categoryEmoji ||
             otherPlan.categoryLottieUrl != plan.categoryLottieUrl ||
-            otherPlan.categoryBackgroundImageUrl != plan.categoryBackgroundImageUrl;
+            otherPlan.categoryBackgroundImageUrl !=
+                plan.categoryBackgroundImageUrl;
 
         if (needsUpdate) {
           final updatedOtherPlan = LessonPlan(

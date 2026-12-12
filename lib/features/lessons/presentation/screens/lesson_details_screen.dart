@@ -36,18 +36,19 @@ class _LessonDetailsScreenState extends State<LessonDetailsScreen> {
     final catMeta = DataService.instance.getCategoryMetadata(
       widget.lessonPlan.category,
     );
-    final initialCatEmoji = widget.lessonPlan.categoryEmoji.isNotEmpty &&
+    final initialCatEmoji =
+        widget.lessonPlan.categoryEmoji.isNotEmpty &&
             widget.lessonPlan.categoryEmoji != '🎯'
         ? widget.lessonPlan.categoryEmoji
         : (catMeta['emoji'] ?? widget.lessonPlan.categoryEmoji);
     final initialCatLottie =
         widget.lessonPlan.categoryLottieUrl?.trim().isNotEmpty == true
-            ? widget.lessonPlan.categoryLottieUrl!.trim()
-            : catMeta['lottieUrl'];
+        ? widget.lessonPlan.categoryLottieUrl!.trim()
+        : catMeta['lottieUrl'];
     final initialCatBg =
         widget.lessonPlan.categoryBackgroundImageUrl?.trim().isNotEmpty == true
-            ? widget.lessonPlan.categoryBackgroundImageUrl!.trim()
-            : catMeta['bgUrl'];
+        ? widget.lessonPlan.categoryBackgroundImageUrl!.trim()
+        : catMeta['bgUrl'];
 
     _categoryEmojiController = TextEditingController(text: initialCatEmoji);
     _categoryLottieUrlController = TextEditingController(
@@ -131,8 +132,8 @@ class _LessonDetailsScreenState extends State<LessonDetailsScreen> {
           : _categoryLottieUrlController.text.trim(),
       categoryBackgroundImageUrl:
           _categoryBackgroundImageUrlController.text.trim().isEmpty
-              ? null
-              : _categoryBackgroundImageUrlController.text.trim(),
+          ? null
+          : _categoryBackgroundImageUrlController.text.trim(),
       emoji: _emojiController.text.trim().isEmpty
           ? '📚'
           : _emojiController.text.trim(),
@@ -546,7 +547,8 @@ class _LessonDetailsScreenState extends State<LessonDetailsScreen> {
                                     size: 20,
                                   ),
                                   onPressed: () =>
-                                      _categoryBackgroundImageUrlController.clear(),
+                                      _categoryBackgroundImageUrlController
+                                          .clear(),
                                 )
                               : const SizedBox.shrink();
                         },

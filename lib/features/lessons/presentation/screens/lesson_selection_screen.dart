@@ -12,6 +12,7 @@ import 'package:superthai/ui/screens/navigation/main_container.dart';
 import 'package:superthai/ui/widgets/shared_widgets.dart';
 import 'package:superthai/ui/widgets/lesson/lesson_map_widgets.dart';
 import 'package:superthai/ui/widgets/common/lesson_icon_widget.dart';
+import 'package:superthai/features/lessons/presentation/widgets/animated_scroll_guide_banner.dart';
 
 class LessonSelectionScreen extends StatefulWidget {
   final String? selectedCategory;
@@ -20,153 +21,6 @@ class LessonSelectionScreen extends StatefulWidget {
 
   @override
   State<LessonSelectionScreen> createState() => _LessonSelectionScreenState();
-}
-
-class _LessonMapScrollbar extends StatefulWidget {
-  final ScrollController controller;
-  final double contentExtent;
-  final Widget child;
-
-  const _LessonMapScrollbar({
-    required this.controller,
-    required this.contentExtent,
-    required this.child,
-  });
-
-  @override
-  State<_LessonMapScrollbar> createState() => _LessonMapScrollbarState();
-}
-
-class _LessonMapScrollbarState extends State<_LessonMapScrollbar> {
-  static const double _trackPadding = 12;
-  static const double _thumbHeight = 64;
-  static const double _thumbWidth = 28;
-
-  double? _dragStartY;
-  double? _dragStartOffset;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = Theme.of(context).colorScheme.primary;
-
-    return NotificationListener<ScrollMetricsNotification>(
-      onNotification: (notification) {
-        if (notification.depth == 0 && mounted) setState(() {});
-        return false;
-      },
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final trackHeight = constraints.maxHeight - (_trackPadding * 2);
-          final thumbTravel = trackHeight - _thumbHeight;
-          final maxScroll = (widget.contentExtent - constraints.maxHeight)
-              .clamp(0.0, double.infinity);
-
-          return Stack(
-            children: [
-              Positioned.fill(child: widget.child),
-              if (thumbTravel > 0)
-                Positioned(
-                  top: _trackPadding,
-                  bottom: _trackPadding,
-                  right: 14,
-                  child: IgnorePointer(
-                    child: Container(
-                      width: 4,
-                      decoration: BoxDecoration(
-                        color: color.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
-                  ),
-                ),
-              if (thumbTravel > 0)
-                AnimatedBuilder(
-                  animation: widget.controller,
-                  child: const SizedBox.shrink(),
-                  builder: (context, _) {
-                    final controller = widget.controller;
-                    if (!controller.hasClients ||
-                        !controller.position.hasContentDimensions ||
-                        maxScroll <= 0) {
-                      return const SizedBox.shrink();
-                    }
-
-                    final position = controller.position;
-                    final progress = (position.pixels / maxScroll).clamp(
-                      0.0,
-                      1.0,
-                    );
-                    final thumbTop = _trackPadding + (progress * thumbTravel);
-
-                    return Positioned(
-                      top: thumbTop,
-                      right: 2,
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onVerticalDragStart: (details) {
-                          _dragStartY = details.globalPosition.dy;
-                          _dragStartOffset = position.pixels;
-                        },
-                        onVerticalDragUpdate: (details) {
-                          if (!controller.hasClients ||
-                              _dragStartY == null ||
-                              _dragStartOffset == null) {
-                            return;
-                          }
-
-                          final dragDistance =
-                              details.globalPosition.dy - _dragStartY!;
-                          final newOffset =
-                              (_dragStartOffset! +
-                                      (dragDistance / thumbTravel * maxScroll))
-                                  .clamp(0.0, position.maxScrollExtent);
-                          controller.jumpTo(newOffset);
-                        },
-                        onVerticalDragEnd: (_) {
-                          _dragStartY = null;
-                          _dragStartOffset = null;
-                        },
-                        onVerticalDragCancel: () {
-                          _dragStartY = null;
-                          _dragStartOffset = null;
-                        },
-                        child: Container(
-                          width: _thumbWidth,
-                          height: _thumbHeight,
-                          decoration: BoxDecoration(
-                            color: color.withValues(alpha: 0.92),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Center(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: List.generate(
-                                3,
-                                (_) => Container(
-                                  margin: const EdgeInsets.symmetric(
-                                    vertical: 2,
-                                  ),
-                                  width: 12,
-                                  height: 2,
-                                  decoration: BoxDecoration(
-                                    color: Colors.white.withValues(alpha: 0.8),
-                                    borderRadius: BorderRadius.circular(1),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-            ],
-          );
-        },
-      ),
-    );
-  }
 }
 
 class _LessonSelectionScreenState extends State<LessonSelectionScreen> {
@@ -332,11 +186,14 @@ class _LessonSelectionScreenState extends State<LessonSelectionScreen> {
               Flexible(
                 child: Text(
                   activeCategory,
-                  style: Theme.of(context)
-                          .appBarTheme
-                          .titleTextStyle
-                          ?.copyWith(fontSize: 18) ??
-                      const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style:
+                      Theme.of(
+                        context,
+                      ).appBarTheme.titleTextStyle?.copyWith(fontSize: 18) ??
+                      const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -350,10 +207,10 @@ class _LessonSelectionScreenState extends State<LessonSelectionScreen> {
               const SizedBox(width: 8),
               Text(
                 "All Lessons",
-                style: Theme.of(context)
-                        .appBarTheme
-                        .titleTextStyle
-                        ?.copyWith(fontSize: 18) ??
+                style:
+                    Theme.of(
+                      context,
+                    ).appBarTheme.titleTextStyle?.copyWith(fontSize: 18) ??
                     const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
             ],
@@ -368,13 +225,19 @@ class _LessonSelectionScreenState extends State<LessonSelectionScreen> {
         if (allPlans == null &&
             snapshot.connectionState == ConnectionState.waiting) {
           return Scaffold(
-            appBar: ThaiAppBar(titleWidget: appBarTitleWidget, centerTitle: true),
+            appBar: ThaiAppBar(
+              titleWidget: appBarTitleWidget,
+              centerTitle: true,
+            ),
             body: const Center(child: CircularProgressIndicator()),
           );
         }
         if (snapshot.hasError && allPlans == null) {
           return Scaffold(
-            appBar: ThaiAppBar(titleWidget: appBarTitleWidget, centerTitle: true),
+            appBar: ThaiAppBar(
+              titleWidget: appBarTitleWidget,
+              centerTitle: true,
+            ),
             body: Center(child: Text("Error: ${snapshot.error}")),
           );
         }
@@ -424,7 +287,8 @@ class _LessonSelectionScreenState extends State<LessonSelectionScreen> {
                 ),
               Consumer<ProgressService>(
                 builder: (context, progress, _) {
-                  final bool isFirstCategory = _categoryList.isNotEmpty &&
+                  final bool isFirstCategory =
+                      _categoryList.isNotEmpty &&
                       activeCategory == _categoryList.first;
                   final bool showTutorial =
                       !_hasSeenMapTutorial && isFirstCategory;
@@ -734,7 +598,6 @@ class _LessonMapState extends State<_LessonMap> {
     final currentIndex = catList.indexOf(activeCat);
     if (currentIndex == -1) return false;
 
-    // Only allow overscroll category switching when the user is actively dragging with a finger
     bool isUserDragging = false;
     if (notification is OverscrollNotification) {
       isUserDragging = notification.dragDetails != null;
@@ -856,8 +719,9 @@ class _LessonMapState extends State<_LessonMap> {
                                   .length,
                           itemBuilder: (context, index) {
                             const alignments = [0.0, -0.5, 0.0, 0.5];
-                            final textScale =
-                                MediaQuery.of(context).textScaler.scale(1.0);
+                            final textScale = MediaQuery.of(
+                              context,
+                            ).textScaler.scale(1.0);
                             final rowHeight =
                                 (120.0 * (1.0 + (textScale - 1.0) * 0.45))
                                     .clamp(120.0, 165.0);
@@ -867,12 +731,11 @@ class _LessonMapState extends State<_LessonMap> {
                             final align = alignments[index % alignments.length];
                             final nextAlign =
                                 (index == categoryPlans.length - 1)
-                                    ? null
-                                    : alignments[
-                                        (index + 1) % alignments.length];
+                                ? null
+                                : alignments[(index + 1) % alignments.length];
                             final consonantIndex =
                                 categoryConsonantStarts[categoryIndex] +
-                                    index ~/ 2;
+                                index ~/ 2;
                             return Consumer<ProgressService>(
                               builder: (context, progress, _) => SizedBox(
                                 height: rowHeight,
@@ -907,8 +770,8 @@ class _LessonMapState extends State<_LessonMap> {
                                                     points: connectorPoints!,
                                                     color: Colors.blueGrey
                                                         .withValues(
-                                                      alpha: 0.15,
-                                                    ),
+                                                          alpha: 0.15,
+                                                        ),
                                                   ),
                                                 ),
                                               ),
@@ -923,9 +786,8 @@ class _LessonMapState extends State<_LessonMap> {
                                                   0,
                                                 ),
                                                 child: Text(
-                                                  _thaiConsonants[
-                                                      consonantIndex %
-                                                          _thaiConsonants.length],
+                                                  _thaiConsonants[consonantIndex %
+                                                      _thaiConsonants.length],
                                                   textScaler:
                                                       TextScaler.noScaling,
                                                   style: TextStyle(
@@ -955,7 +817,9 @@ class _LessonMapState extends State<_LessonMap> {
                                                 _showOptions(context, plan),
                                             onTap: () async {
                                               widget.onDismissTutorial();
-                                              progress.updateLastLesson(plan.id);
+                                              progress.updateLastLesson(
+                                                plan.id,
+                                              );
                                               await Navigator.push(
                                                 context,
                                                 MaterialPageRoute(
@@ -994,109 +858,13 @@ class _LessonMapState extends State<_LessonMap> {
             right: 0,
             child: AnimatedOpacity(
               duration: const Duration(milliseconds: 350),
-              opacity:
-                  (widget.showTutorial && categoryNames.isNotEmpty) ? 1.0 : 0.0,
+              opacity: (widget.showTutorial && categoryNames.isNotEmpty)
+                  ? 1.0
+                  : 0.0,
               child: IgnorePointer(
                 ignoring: !widget.showTutorial,
-                child: const _AnimatedScrollGuideBanner(),
+                child: const AnimatedScrollGuideBanner(),
               ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _AnimatedScrollGuideBanner extends StatefulWidget {
-  const _AnimatedScrollGuideBanner();
-
-  @override
-  State<_AnimatedScrollGuideBanner> createState() =>
-      __AnimatedScrollGuideBannerState();
-}
-
-class __AnimatedScrollGuideBannerState
-    extends State<_AnimatedScrollGuideBanner>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _bounceAnimation;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 800),
-    )..repeat(reverse: true);
-
-    _bounceAnimation = Tween<double>(begin: 4.0, end: -2.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final primaryColor = Theme.of(context).colorScheme.primary;
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.only(
-        left: 16,
-        right: 16,
-        top: 12,
-        bottom: 6,
-      ),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            Colors.black.withValues(alpha: 0.00),
-            Colors.black.withValues(alpha: 0.40),
-            Colors.black.withValues(alpha: 0.80),
-          ],
-        ),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Text(
-            "Scroll up for the next lesson",
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              letterSpacing: 0.2,
-              shadows: [
-                Shadow(
-                  offset: Offset(0, 1),
-                  blurRadius: 3.0,
-                  color: Colors.black54,
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 1),
-          AnimatedBuilder(
-            animation: _bounceAnimation,
-            builder: (context, child) {
-              return Transform.translate(
-                offset: Offset(0, _bounceAnimation.value),
-                child: child,
-              );
-            },
-            child: Icon(
-              Icons.keyboard_double_arrow_up_rounded,
-              color: primaryColor,
-              size: 20,
             ),
           ),
         ],

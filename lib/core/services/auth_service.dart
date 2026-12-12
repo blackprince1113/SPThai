@@ -33,8 +33,9 @@ class AuthService extends ChangeNotifier {
   }
 
   void _listenToUserRole(String uid) {
-    _roleSubscription =
-        _db.collection('users').doc(uid).snapshots().listen((doc) {
+    _roleSubscription = _db.collection('users').doc(uid).snapshots().listen((
+      doc,
+    ) {
       UserRole newRole = UserRole.member;
       if (doc.exists) {
         newRole = UserRole.fromString(doc.data()?['role']);

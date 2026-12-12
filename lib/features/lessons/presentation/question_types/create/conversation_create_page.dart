@@ -32,10 +32,12 @@ class _ConversationCreatePageState extends State<ConversationCreatePage> {
     if (_messages.isEmpty) {
       _messages.add(ChatMessage(text: "", translation: "", isLeft: true));
     }
-    _leftSpeakerController =
-        TextEditingController(text: widget.initialLeftSpeakerUrl);
-    _rightSpeakerController =
-        TextEditingController(text: widget.initialRightSpeakerUrl);
+    _leftSpeakerController = TextEditingController(
+      text: widget.initialLeftSpeakerUrl,
+    );
+    _rightSpeakerController = TextEditingController(
+      text: widget.initialRightSpeakerUrl,
+    );
   }
 
   @override

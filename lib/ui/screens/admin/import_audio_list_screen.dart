@@ -158,9 +158,9 @@ class _ImportAudioListScreenState extends State<ImportAudioListScreen> {
     } catch (e) {
       if (mounted) {
         setState(() => _isLoadingItems = false);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error loading data: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Error loading data: $e')));
       }
     }
   }
@@ -291,10 +291,7 @@ class _ImportAudioListScreenState extends State<ImportAudioListScreen> {
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
-      appBar: const ThaiAppBar(
-        title: "Export Audio Lists",
-        centerTitle: true,
-      ),
+      appBar: const ThaiAppBar(title: "Export Audio Lists", centerTitle: true),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(20),
@@ -324,9 +321,7 @@ class _ImportAudioListScreenState extends State<ImportAudioListScreen> {
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
-                            _selectedCategory != null
-                                ? _selectedEmoji
-                                : '📚',
+                            _selectedCategory != null ? _selectedEmoji : '📚',
                             style: const TextStyle(fontSize: 24),
                           ),
                         ),
@@ -380,10 +375,7 @@ class _ImportAudioListScreenState extends State<ImportAudioListScreen> {
                   icon: const Icon(Icons.save_rounded),
                   label: const Text(
                     "Save",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: primaryColor,
@@ -493,8 +485,9 @@ class _ImportAudioListScreenState extends State<ImportAudioListScreen> {
                                             color: _getTypeColor(
                                               item.questionType,
                                             ).withValues(alpha: 0.15),
-                                            borderRadius:
-                                                BorderRadius.circular(6),
+                                            borderRadius: BorderRadius.circular(
+                                              6,
+                                            ),
                                           ),
                                           child: Text(
                                             item.typeDisplayName,

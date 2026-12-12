@@ -170,10 +170,7 @@ class _VowelFillCreatePageState extends State<VowelFillCreatePage> {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  ...List.generate(
-                    4,
-                    (index) => _buildEditableChoice(index),
-                  ),
+                  ...List.generate(4, (index) => _buildEditableChoice(index)),
                 ],
               ),
             ),

@@ -77,9 +77,6 @@ class LessonIconWidget extends StatelessWidget {
   }
 
   Widget _buildEmoji(String emojiText, double size) {
-    return Text(
-      emojiText,
-      style: TextStyle(fontSize: size),
-    );
+    return Text(emojiText, style: TextStyle(fontSize: size));
   }
 }

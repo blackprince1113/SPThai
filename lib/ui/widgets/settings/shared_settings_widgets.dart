@@ -298,7 +298,9 @@ class _ThaiGripScrollbarState extends State<ThaiGripScrollbar> {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final double trackHeight =
-              constraints.maxHeight - widget.padding.top - widget.padding.bottom;
+              constraints.maxHeight -
+              widget.padding.top -
+              widget.padding.bottom;
           final double availableTravel = trackHeight - widget.thumbHeight;
 
           double scrollProgress = 0.0;
@@ -311,8 +313,10 @@ class _ThaiGripScrollbarState extends State<ThaiGripScrollbar> {
                 maxScroll = widget.controller.position.maxScrollExtent;
                 if (maxScroll > 0) {
                   hasScroll = true;
-                  scrollProgress =
-                      (widget.controller.offset / maxScroll).clamp(0.0, 1.0);
+                  scrollProgress = (widget.controller.offset / maxScroll).clamp(
+                    0.0,
+                    1.0,
+                  );
                 }
               }
             } catch (_) {}
@@ -335,8 +339,8 @@ class _ThaiGripScrollbarState extends State<ThaiGripScrollbar> {
                       if (maxScroll <= 0 || availableTravel <= 0) return;
                       final double localY =
                           details.localPosition.dy - (widget.thumbHeight / 2);
-                      final double targetProgress =
-                          (localY / availableTravel).clamp(0.0, 1.0);
+                      final double targetProgress = (localY / availableTravel)
+                          .clamp(0.0, 1.0);
                       widget.controller.animateTo(
                         targetProgress * maxScroll,
                         duration: const Duration(milliseconds: 250),
@@ -375,9 +379,10 @@ class _ThaiGripScrollbarState extends State<ThaiGripScrollbar> {
                       if (maxScroll <= 0 || availableTravel <= 0) return;
                       final double deltaProgress =
                           details.delta.dy / availableTravel;
-                      final double newOffset = (widget.controller.offset +
-                              (deltaProgress * maxScroll))
-                          .clamp(0.0, maxScroll);
+                      final double newOffset =
+                          (widget.controller.offset +
+                                  (deltaProgress * maxScroll))
+                              .clamp(0.0, maxScroll);
                       widget.controller.jumpTo(newOffset);
                     },
                     child: AnimatedContainer(
@@ -388,12 +393,14 @@ class _ThaiGripScrollbarState extends State<ThaiGripScrollbar> {
                         color: _isDragging
                             ? primaryColor
                             : primaryColor.withValues(alpha: 0.9),
-                        borderRadius:
-                            BorderRadius.circular(widget.thumbWidth / 2),
+                        borderRadius: BorderRadius.circular(
+                          widget.thumbWidth / 2,
+                        ),
                         boxShadow: [
                           BoxShadow(
                             color: primaryColor.withValues(
-                                alpha: _isDragging ? 0.4 : 0.25),
+                              alpha: _isDragging ? 0.4 : 0.25,
+                            ),
                             blurRadius: _isDragging ? 8 : 4,
                             offset: const Offset(0, 2),
                           ),

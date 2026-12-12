@@ -110,9 +110,7 @@ class _BackupScreenState extends State<BackupScreen> {
     final result = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: const Row(
           children: [
             Icon(Icons.warning_amber_rounded, color: Colors.deepOrange),
@@ -145,10 +143,7 @@ class _BackupScreenState extends State<BackupScreen> {
                 onPressed: () => Navigator.of(context).pop(true),
                 child: const Text(
                   'RESTORE NOW',
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
                 ),
               ),
               const SizedBox(height: 8),
@@ -164,10 +159,7 @@ class _BackupScreenState extends State<BackupScreen> {
                 onPressed: () => Navigator.of(context).pop(false),
                 child: const Text(
                   'CANCEL',
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
                 ),
               ),
             ],
@@ -181,8 +173,9 @@ class _BackupScreenState extends State<BackupScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final activeColor =
-        _mode == BackupMode.backup ? Colors.indigo : Colors.deepOrange;
+    final activeColor = _mode == BackupMode.backup
+        ? Colors.indigo
+        : Colors.deepOrange;
 
     return PopScope(
       canPop: _state != BackupState.running,
@@ -210,9 +203,12 @@ class _BackupScreenState extends State<BackupScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (_state == BackupState.idle) _buildIdleView(),
-              if (_state == BackupState.running) _buildRunningView(theme, activeColor),
-              if (_state == BackupState.completed) _buildCompletedView(theme, activeColor),
-              if (_state == BackupState.error) _buildErrorView(theme, activeColor),
+              if (_state == BackupState.running)
+                _buildRunningView(theme, activeColor),
+              if (_state == BackupState.completed)
+                _buildCompletedView(theme, activeColor),
+              if (_state == BackupState.error)
+                _buildErrorView(theme, activeColor),
             ],
           ),
         ),
@@ -224,7 +220,6 @@ class _BackupScreenState extends State<BackupScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Descriptions container for both options
         Container(
           width: double.infinity,
           padding: const EdgeInsets.all(20),
@@ -236,7 +231,6 @@ class _BackupScreenState extends State<BackupScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Backup Description
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -283,7 +277,7 @@ class _BackupScreenState extends State<BackupScreen> {
                 padding: EdgeInsets.symmetric(vertical: 16),
                 child: Divider(height: 1),
               ),
-              // Restore Description
+
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -330,7 +324,7 @@ class _BackupScreenState extends State<BackupScreen> {
           ),
         ),
         const SizedBox(height: 28),
-        // Two action buttons stacked vertically from top to bottom
+
         Column(
           children: [
             SizedBox(
@@ -358,8 +352,9 @@ class _BackupScreenState extends State<BackupScreen> {
 
   Widget _buildRunningView(ThemeData theme, Color activeColor) {
     final percentage = (_progress * 100).clamp(0, 100).toInt();
-    final actionLabel =
-        _mode == BackupMode.backup ? 'Backing up data' : 'Restoring data';
+    final actionLabel = _mode == BackupMode.backup
+        ? 'Backing up data'
+        : 'Restoring data';
 
     return Container(
       width: double.infinity,
@@ -475,7 +470,8 @@ class _BackupScreenState extends State<BackupScreen> {
                   label: 'Updated Steps',
                   value: '${backupRes.updatedSteps} items',
                 ),
-                if (backupRes.deletedPlans > 0 || backupRes.deletedSteps > 0) ...[
+                if (backupRes.deletedPlans > 0 ||
+                    backupRes.deletedSteps > 0) ...[
                   const Divider(height: 20),
                   _buildStatRow(
                     icon: Icons.delete_sweep_rounded,
@@ -566,18 +562,12 @@ class _BackupScreenState extends State<BackupScreen> {
         Expanded(
           child: Text(
             label,
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.grey.shade800,
-            ),
+            style: TextStyle(fontSize: 14, color: Colors.grey.shade800),
           ),
         ),
         Text(
           value,
-          style: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.bold,
-          ),
+          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
         ),
       ],
     );

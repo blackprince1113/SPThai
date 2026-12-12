@@ -18,8 +18,9 @@ class NotificationService {
     if (_isInitialized) return;
 
     try {
-      const androidSettings =
-          AndroidInitializationSettings('@mipmap/launcher_icon');
+      const androidSettings = AndroidInitializationSettings(
+        '@mipmap/launcher_icon',
+      );
       const darwinSettings = DarwinInitializationSettings(
         requestAlertPermission: false,
         requestBadgePermission: false,
@@ -42,18 +43,20 @@ class NotificationService {
   Future<bool> requestPermission() async {
     await init();
     try {
-      final androidImplementation =
-          _notificationsPlugin.resolvePlatformSpecificImplementation<
-              AndroidFlutterLocalNotificationsPlugin>();
+      final androidImplementation = _notificationsPlugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
       if (androidImplementation != null) {
-        final granted =
-            await androidImplementation.requestNotificationsPermission();
+        final granted = await androidImplementation
+            .requestNotificationsPermission();
         return granted ?? false;
       }
 
-      final iosImplementation =
-          _notificationsPlugin.resolvePlatformSpecificImplementation<
-              IOSFlutterLocalNotificationsPlugin>();
+      final iosImplementation = _notificationsPlugin
+          .resolvePlatformSpecificImplementation<
+            IOSFlutterLocalNotificationsPlugin
+          >();
       if (iosImplementation != null) {
         final granted = await iosImplementation.requestPermissions(
           alert: true,
@@ -76,13 +79,11 @@ class NotificationService {
     try {
       await requestPermission();
 
-      // Store in SharedPreferences
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool('reminder_enabled', true);
       await prefs.setInt('reminder_hour', hour);
       await prefs.setInt('reminder_minute', minute);
 
-      // Cancel existing reminders first
       await _notificationsPlugin.cancel(1001);
 
       const androidDetails = AndroidNotificationDetails(
@@ -98,7 +99,6 @@ class NotificationService {
         iOS: DarwinNotificationDetails(),
       );
 
-      // Periodically show daily notification
       await _notificationsPlugin.periodicallyShow(
         1001,
         'Time to Practice Thai! 🇹🇭',

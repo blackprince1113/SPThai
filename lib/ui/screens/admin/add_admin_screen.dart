@@ -128,7 +128,8 @@ class _AddAdminScreenState extends State<AddAdminScreen> {
           children: [
             const ThaiInfoBox(
               icon: Icons.shield_rounded,
-              text: "Promoting a user to Admin grants them full control over lesson plans and discover items.",
+              text:
+                  "Promoting a user to Admin grants them full control over lesson plans and discover items.",
               color: adminColor,
             ),
             const SizedBox(height: 32),

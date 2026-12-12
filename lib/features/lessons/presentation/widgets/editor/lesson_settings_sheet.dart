@@ -95,18 +95,19 @@ class _LessonSettingsSheetState extends State<LessonSettingsSheet> {
     final catMeta = DataService.instance.getCategoryMetadata(
       widget.initialCategory,
     );
-    final initialCatEmoji = widget.initialCategoryEmoji.isNotEmpty &&
+    final initialCatEmoji =
+        widget.initialCategoryEmoji.isNotEmpty &&
             widget.initialCategoryEmoji != '🎯'
         ? widget.initialCategoryEmoji
         : (catMeta['emoji'] ?? widget.initialCategoryEmoji);
     final initialCatLottie =
         widget.initialCategoryLottieUrl?.trim().isNotEmpty == true
-            ? widget.initialCategoryLottieUrl!.trim()
-            : catMeta['lottieUrl'];
+        ? widget.initialCategoryLottieUrl!.trim()
+        : catMeta['lottieUrl'];
     final initialCatBg =
         widget.initialCategoryBackgroundImageUrl?.trim().isNotEmpty == true
-            ? widget.initialCategoryBackgroundImageUrl!.trim()
-            : catMeta['bgUrl'];
+        ? widget.initialCategoryBackgroundImageUrl!.trim()
+        : catMeta['bgUrl'];
 
     _categoryEmojiController = TextEditingController(text: initialCatEmoji);
     _categoryLottieUrlController = TextEditingController(
@@ -404,12 +405,12 @@ class _LessonSettingsSheetState extends State<LessonSettingsSheet> {
                   categoryEmoji: _categoryEmojiController.text,
                   categoryLottieUrl:
                       _categoryLottieUrlController.text.trim().isEmpty
-                          ? null
-                          : _categoryLottieUrlController.text.trim(),
+                      ? null
+                      : _categoryLottieUrlController.text.trim(),
                   categoryBackgroundImageUrl:
                       _categoryBackgroundImageUrlController.text.trim().isEmpty
-                          ? null
-                          : _categoryBackgroundImageUrlController.text.trim(),
+                      ? null
+                      : _categoryBackgroundImageUrlController.text.trim(),
                   lessonEmoji: _emojiController.text,
                   lottieUrl: _lottieUrlController.text.trim().isEmpty
                       ? null
