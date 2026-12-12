@@ -127,7 +127,7 @@ class ThaiButton extends StatelessWidget {
   }
 }
 
-class ThaiTextField extends StatelessWidget {
+class ThaiTextField extends StatefulWidget {
   final TextEditingController controller;
   final String label;
   final IconData? icon;
@@ -144,17 +144,53 @@ class ThaiTextField extends StatelessWidget {
   });
 
   @override
+  State<ThaiTextField> createState() => _ThaiTextFieldState();
+}
+
+class _ThaiTextFieldState extends State<ThaiTextField> {
+  late bool _obscureText;
+
+  @override
+  void initState() {
+    super.initState();
+    _obscureText = widget.isPassword;
+  }
+
+  @override
+  void didUpdateWidget(covariant ThaiTextField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.isPassword != widget.isPassword) {
+      _obscureText = widget.isPassword;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: TextField(
-        controller: controller,
-        obscureText: isPassword,
-        maxLines: isPassword ? 1 : maxLines,
+        controller: widget.controller,
+        obscureText: widget.isPassword ? _obscureText : false,
+        maxLines: widget.isPassword ? 1 : widget.maxLines,
         decoration: InputDecoration(
-          labelText: label,
-          prefixIcon: icon != null
-              ? Icon(icon, color: Theme.of(context).primaryColor)
+          labelText: widget.label,
+          prefixIcon: widget.icon != null
+              ? Icon(widget.icon, color: Theme.of(context).primaryColor)
+              : null,
+          suffixIcon: widget.isPassword
+              ? IconButton(
+                  icon: Icon(
+                    _obscureText
+                        ? Icons.visibility_off_outlined
+                        : Icons.visibility_outlined,
+                    color: Theme.of(context).primaryColor,
+                  ),
+                  onPressed: () {
+                    setState(() {
+                      _obscureText = !_obscureText;
+                    });
+                  },
+                )
               : null,
         ),
       ),

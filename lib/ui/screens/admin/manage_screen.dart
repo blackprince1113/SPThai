@@ -105,7 +105,7 @@ class ManageScreen extends StatelessWidget {
                   ),
                   ThaiSettingsTile(
                     icon: Icons.backup_rounded,
-                    title: "Backup Lesson Plans",
+                    title: "Backup & Restore Lesson Plans",
                     color: Colors.indigo,
                     onTap: () {
                       Navigator.push(

@@ -61,6 +61,10 @@ class AuthService extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> resetPassword(String email) async {
+    await _auth.sendPasswordResetEmail(email: email);
+  }
+
   Future<void> signup(String email, String password) async {
     final cred = await _auth.createUserWithEmailAndPassword(
       email: email,

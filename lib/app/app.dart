@@ -90,7 +90,19 @@ class _AppHomeState extends State<AppHome> {
 
     return StreamBuilder<User?>(
       stream: context.read<AuthService>().userChanges,
-      builder: (context, snapshot) => const MainContainer(),
+      builder: (context, snapshot) {
+        // Firebase restores the persisted user asynchronously on startup.
+        // Wait for its initial auth state before initializing app pages that
+        // load user-specific data.
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return Scaffold(
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            body: const Center(child: CircularProgressIndicator()),
+          );
+        }
+
+        return const MainContainer();
+      },
     );
   }
 }

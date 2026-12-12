@@ -199,6 +199,17 @@ class DataService extends ChangeNotifier {
     return _lessonRepository.backupLessonPlans(onProgress: onProgress);
   }
 
+  Future<RestoreResult> restoreBackupLessonPlans({
+    void Function(double progress, String status)? onProgress,
+  }) async {
+    final result = await _lessonRepository.restoreBackupLessonPlans(
+      onProgress: onProgress,
+    );
+    _invalidatePlansCache();
+    notifyListeners();
+    return result;
+  }
+
   Future<List<WordEntry>> getWordsByCategory(String category) async {
     if (_wordsByCategoryCache.containsKey(category)) {
       return _wordsByCategoryCache[category]!;
