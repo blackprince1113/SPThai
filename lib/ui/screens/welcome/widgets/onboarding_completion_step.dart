@@ -8,6 +8,7 @@ class OnboardingCompletionStep extends StatelessWidget {
   final VoidCallback onGoogle;
   final VoidCallback onSignup;
   final VoidCallback onLogin;
+  final VoidCallback? onGuest;
 
   const OnboardingCompletionStep({
     super.key,
@@ -16,6 +17,7 @@ class OnboardingCompletionStep extends StatelessWidget {
     required this.onGoogle,
     required this.onSignup,
     required this.onLogin,
+    this.onGuest,
   });
 
   @override
@@ -220,6 +222,21 @@ class OnboardingCompletionStep extends StatelessWidget {
               ),
             ],
           ),
+
+          if (onGuest != null) ...[
+            const SizedBox(height: 12),
+            TextButton(
+              onPressed: onGuest,
+              child: Text(
+                "Skip for now, continue as Guest",
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: isDark ? Colors.grey[400] : Colors.grey[600],
+                ),
+              ),
+            ),
+          ],
 
           const SizedBox(height: 24),
           Text(

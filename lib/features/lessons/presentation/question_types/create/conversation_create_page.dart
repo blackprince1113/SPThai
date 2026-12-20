@@ -218,7 +218,6 @@ class _ConversationCreatePageState extends State<ConversationCreatePage> {
                         ? Colors.blue.shade100
                         : Colors.orange.shade100,
                     backgroundImage: hasImage ? NetworkImage(url) : null,
-                    onBackgroundImageError: hasImage ? (_, __) {} : null,
                     child: !hasImage
                         ? Icon(
                             isLeft

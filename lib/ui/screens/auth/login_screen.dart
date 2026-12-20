@@ -134,27 +134,25 @@ class _LoginScreenState extends State<LoginScreen> {
                       onPressed: () async {
                         if (formKey.currentState?.validate() ?? false) {
                           setDialogState(() => isSending = true);
+                          final email = resetEmailController.text.trim();
                           try {
-                            await authService.resetPassword(
-                              resetEmailController.text.trim(),
-                            );
+                            await authService.resetPassword(email);
                             if (dialogContext.mounted) {
                               Navigator.pop(dialogContext);
                             }
-                            if (mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(
-                                    "Password reset email sent to ${resetEmailController.text.trim()}.",
-                                  ),
-                                  backgroundColor: Colors.green,
+                            if (!context.mounted) return;
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  "Password reset email sent to $email.",
                                 ),
-                              );
-                            }
+                                backgroundColor: Colors.green,
+                              ),
+                            );
                           } catch (e) {
-                            setDialogState(() => isSending = false);
-                            if (mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(
+                            if (dialogContext.mounted) {
+                              setDialogState(() => isSending = false);
+                              ScaffoldMessenger.of(dialogContext).showSnackBar(
                                 SnackBar(
                                   content: Text(ErrorHandler.getMessage(e)),
                                   backgroundColor: Colors.red,

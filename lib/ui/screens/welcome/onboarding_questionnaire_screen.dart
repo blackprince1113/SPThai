@@ -134,6 +134,30 @@ class _OnboardingQuestionnaireScreenState
     }
   }
 
+  Future<void> _finishAndGuest() async {
+    await _saveQuestionnaireData();
+    if (widget.onComplete != null) widget.onComplete!();
+    if (mounted) {
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute(
+          builder: (_) => const MainContainer(initialIndex: 0),
+        ),
+        (route) => false,
+      );
+    }
+  }
+
+  void _skipQuestionnaire() {
+    final user = AuthService.instance.currentUser;
+    if (user != null) {
+      _handleLoggedInUserFinish();
+    } else {
+      setState(() {
+        _currentStep = 8;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -154,21 +178,46 @@ class _OnboardingQuestionnaireScreenState
               Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 16.0,
-                  vertical: 12.0,
+                  vertical: 8.0,
                 ),
                 child: Column(
                   children: [
-                    Center(
-                      child: Text(
-                        "Step $_currentStep of 8",
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: isDark ? Colors.grey[300] : Colors.grey[800],
+                    Row(
+                      children: [
+                        IconButton(
+                          icon: const Icon(Icons.arrow_back),
+                          onPressed: _prevStep,
+                          tooltip: 'Back',
                         ),
-                      ),
+                        Expanded(
+                          child: Center(
+                            child: Text(
+                              "Step $_currentStep of 8",
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                color: isDark ? Colors.grey[300] : Colors.grey[800],
+                              ),
+                            ),
+                          ),
+                        ),
+                        if (_currentStep < 8)
+                          TextButton(
+                            onPressed: _skipQuestionnaire,
+                            child: Text(
+                              "Skip",
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold,
+                                color: primaryColor,
+                              ),
+                            ),
+                          )
+                        else
+                          const SizedBox(width: 48),
+                      ],
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 4),
                     ClipRRect(
                       borderRadius: BorderRadius.circular(8),
                       child: LinearProgressIndicator(
@@ -1174,6 +1223,7 @@ class _OnboardingQuestionnaireScreenState
       onGoogle: _finishAndGoogle,
       onSignup: _finishAndSignup,
       onLogin: _finishAndLogin,
+      onGuest: _finishAndGuest,
     );
   }
 

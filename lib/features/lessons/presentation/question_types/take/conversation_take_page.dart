@@ -266,7 +266,6 @@ class _ChatBubble extends StatelessWidget {
       radius: 18,
       backgroundColor: isLeft ? Colors.blue.shade100 : Colors.orange.shade100,
       backgroundImage: hasImage ? NetworkImage(speakerUrl.trim()) : null,
-      onBackgroundImageError: hasImage ? (_, __) {} : null,
       child: !hasImage
           ? Icon(
               isLeft ? Icons.person_rounded : Icons.person_outline_rounded,
