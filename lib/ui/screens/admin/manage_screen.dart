@@ -6,6 +6,7 @@ import 'package:superthai/ui/screens/admin/backup_screen.dart';
 import 'package:superthai/ui/screens/admin/batch_lottie_url_screen.dart';
 import 'package:superthai/ui/screens/admin/import_audio_list_screen.dart';
 import 'package:superthai/ui/screens/admin/import_online_image_screen.dart';
+import 'package:superthai/ui/screens/admin/notification_settings_screen.dart';
 import 'package:superthai/ui/widgets/shared_widgets.dart';
 
 class ManageScreen extends StatelessWidget {
@@ -60,6 +61,19 @@ class ManageScreen extends StatelessWidget {
                         context,
                         MaterialPageRoute(
                           builder: (_) => const AddAdminScreen(),
+                        ),
+                      );
+                    },
+                  ),
+                  ThaiSettingsTile(
+                    icon: Icons.notifications_active_rounded,
+                    title: "Reminder Notification",
+                    color: Colors.deepOrange,
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const NotificationSettingsScreen(),
                         ),
                       );
                     },
