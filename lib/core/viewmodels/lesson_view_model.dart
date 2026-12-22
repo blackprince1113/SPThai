@@ -46,6 +46,8 @@ class LessonViewModel extends ChangeNotifier {
   bool _isLoading = true;
   int _sessionCorrectCount = 0;
   final List<LessonStep> _failedSteps = [];
+  final Map<int, bool> _stepOutcomes = {};
+  int _lessonStepCount = 0;
 
   List<LessonStep> get steps => _steps;
   int get currentIndex => _currentIndex;
@@ -54,6 +56,7 @@ class LessonViewModel extends ChangeNotifier {
   bool get isLoading => _isLoading;
   int get sessionCorrectCount => _sessionCorrectCount;
   List<LessonStep> get failedSteps => _failedSteps;
+  int get lessonStepCount => _lessonStepCount;
 
   LessonPlan? get currentPlan => _currentPlan;
 
@@ -92,6 +95,7 @@ class LessonViewModel extends ChangeNotifier {
             );
           }
         }
+        _lessonStepCount = _steps.length;
       }
     } catch (error, stackTrace) {
       debugPrint('Failed to load lesson: $error\n$stackTrace');
@@ -136,9 +140,14 @@ class LessonViewModel extends ChangeNotifier {
   void nextStep(bool wasCorrect) {
     if (_currentIndex < _steps.length) {
       final currentStep = _steps[_currentIndex];
+      final stepKey = currentStep.originalIndex;
+      final previousOutcome = _stepOutcomes[stepKey];
+      if (previousOutcome != null && !previousOutcome) {
+        _failedSteps.removeWhere((step) => step.originalIndex == stepKey);
+      }
+      _stepOutcomes[stepKey] = wasCorrect;
 
       if (wasCorrect) {
-        _sessionCorrectCount++;
         final idToSave = lessonId ?? _resolvedId;
         if (idToSave != null) {
           ProgressService.instance.markStepAsCompleted(
@@ -148,8 +157,10 @@ class LessonViewModel extends ChangeNotifier {
           );
         }
       } else {
-        _failedSteps.add(currentStep);
+        if (previousOutcome != false) _failedSteps.add(currentStep);
       }
+
+      _sessionCorrectCount = _stepOutcomes.values.where((outcome) => outcome).length;
 
       _currentIndex++;
       notifyListeners();
@@ -174,7 +185,6 @@ class LessonViewModel extends ChangeNotifier {
     if (_failedSteps.isEmpty) return;
 
     _steps = List.from(_failedSteps);
-    _failedSteps.clear();
     _currentIndex = 0;
     _sessionCorrectCount = 0;
     notifyListeners();

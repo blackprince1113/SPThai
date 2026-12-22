@@ -15,7 +15,7 @@ class LessonCompletionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final total = viewModel.steps.length;
+    final total = viewModel.lessonStepCount;
     final correct = viewModel.sessionCorrectCount;
     final failedCount = viewModel.failedSteps.length;
 
